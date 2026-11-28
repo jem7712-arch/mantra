@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#161514" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon.png" />
-  <title>Mantra. — 확언 리마인더 &amp; 큐레이션</title>
+  <title>Mantra. — 끌어당김을 행동으로</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
@@ -31,93 +31,91 @@
       --gold: #dec084;
       --gold-soft: #292214;
     }
-    body.dark .tabbar { background: rgba(20, 19, 17, 0.94); }
-    body.dark .m-inp, body.dark .feed-inp, body.dark .acct-box, body.dark .cat-chip { background: #23211e; color: var(--ink); }
-    body.dark .cat-chip.on { background: #dec084; color: #161514; }
-    body.dark .m-btn.sec { background: #2a2824; color: var(--ink); }
-    body.dark .pill.dark, body.dark .btn-google { background: #dec084; color: #161514; }
-    body.dark .rec-btn { background: #dec084; color: #161514; }
-    body.dark .login-card { background: #1a1917; }
     body {
       background: var(--bg);
       color: var(--ink);
       max-width: 440px;
       margin: 0 auto;
-      padding: 14px 14px 80px;
-      line-height: 1.4;
+      padding: 16px 16px 92px;
+      line-height: 1.45;
     }
 
-    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .brand { font-size: 16px; font-weight: 800; letter-spacing: 2px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .brand { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
     .brand span { color: var(--gold); }
     .top-right { display: flex; gap: 6px; align-items: center; }
     .pill {
-      font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
-      border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
+      font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--card); cursor: pointer;
     }
-    .pill.dark { background: var(--ink); border-color: var(--ink); color: #faf8f5; }
-    .pill.gold { background: var(--gold-soft); border-color: rgba(184,146,74,0.35); color: #8c6a2b; }
+    .pill.gold { background: var(--gold-soft); color: #8c6a2b; border-color: rgba(184,146,74,0.28); }
+    body.dark .pill.gold { color: #dec084; }
+    .pill.dark { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
-    .login-card {
-      background: var(--card); border: 1px solid var(--line);
-      border-radius: 14px; padding: 10px 12px; margin-bottom: 10px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
+
+    /* 미니멀 홈 히어로 */
+    .hero-clean { padding: 10px 2px 18px; }
+    .hero-clean h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.7px; line-height: 1.25; margin-bottom: 10px; }
+    .hero-clean p { font-size: 13.5px; color: var(--muted); line-height: 1.55; margin-bottom: 16px; }
+    .cta-main {
+      width: 100%; background: var(--ink); color: #dec084; border: none;
+      border-radius: 14px; padding: 15px 16px; font-size: 14.5px; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+      box-shadow: 0 10px 26px rgba(22, 21, 20, 0.14);
     }
-    .login-txt { font-size: 12px; font-weight: 700; color: var(--ink); }
-    .login-txt small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 500; }
-    .login-btns { display: flex; gap: 6px; }
-    .btn-kakao { background: #fee500; color: #191919; border: none; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 800; cursor: pointer; }
-    .btn-google { background: #f3f4f6; color: #111827; border: 1px solid #e5e7eb; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    body.dark .cta-main { background: #dec084; color: #161514; }
 
-    .guide-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
-    .g-step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 7px; text-align: center; }
-    .g-num { font-size: 10px; font-weight: 800; color: var(--gold); margin-bottom: 2px; }
-    .g-txt { font-size: 11px; font-weight: 700; color: var(--ink); line-height: 1.3; }
-
-    .hero {
-      background: linear-gradient(145deg, #1b1a18 0%, #111110 100%);
-      color: #faf8f5;
-      border-radius: 20px;
-      padding: 16px;
-      margin-bottom: 10px;
-      box-shadow: 0 12px 28px rgba(22, 21, 20, 0.14);
+    .sec-label {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; font-weight: 800; color: var(--muted); margin: 18px 2px 10px;
     }
-    .hero-top { display: flex; justify-content: space-between; font-size: 11px; color: #b7b2a8; margin-bottom: 8px; }
-    .hero-badge { color: #dec084; font-weight: 700; letter-spacing: 0.8px; }
-    .hero-quote { font-size: 16.5px; font-weight: 700; line-height: 1.45; margin-bottom: 12px; word-break: keep-all; min-height: 48px; }
-    .mood-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
-    .mood-chip {
-      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
-      color: #d6d2ca; font-size: 11px; font-weight: 600;
-      padding: 6px 10px; border-radius: 999px; white-space: nowrap; cursor: pointer;
+    .empty-box {
+      background: var(--card); border: 1px dashed var(--line); border-radius: 16px;
+      padding: 26px 16px; text-align: center; font-size: 12.5px; color: var(--muted); line-height: 1.6;
     }
-    .mood-chip.active { background: #dec084; color: #161514; border-color: #dec084; font-weight: 700; }
 
-    .bento { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-    .box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
-    .box-head { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
-    .box-head strong { color: var(--ink); }
-
-    .chk-row { display: flex; align-items: center; gap: 7px; padding: 6px 0; border-bottom: 1px solid #f2efe9; font-size: 11.5px; font-weight: 600; }
-    .chk-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .dot-c {
-      width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #cdc7bc; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center; font-size: 9px; color: transparent;
-      transition: all 0.2s;
+    /* 행동 목표 카드 */
+    .goal-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 14px; margin-bottom: 10px;
     }
-    .chk-row.done .dot-c { background: #059669; border-color: #059669; color: #fff; transform: scale(1.15); }
-    .chk-row.done span { text-decoration: line-through; color: var(--muted); }
-    @keyframes popDone { 0% { transform: scale(0.96); } 50% { transform: scale(1.03); } 100% { transform: scale(1); } }
-    .chk-row.just-done { animation: popDone 0.35s ease; }
-    .auto-hint { font-size: 9.5px; color: var(--gold); font-weight: 700; margin-left: auto; white-space: nowrap; }
+    .goal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .goal-title { font-size: 15px; font-weight: 800; }
+    .goal-card.done .goal-title { text-decoration: line-through; color: var(--muted); }
+    .goal-rule {
+      background: var(--gold-soft); border-radius: 10px; padding: 9px 11px;
+      font-size: 12px; line-height: 1.5; margin-bottom: 10px;
+    }
+    .goal-rule b { color: var(--gold); }
+    .goal-actions { display: flex; gap: 6px; align-items: center; }
+    .g-btn {
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+      border-radius: 9px; padding: 7px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .g-btn.pri { background: var(--ink); color: #dec084; border-color: var(--ink); }
+    body.dark .g-btn.pri { background: #dec084; color: #161514; border-color: #dec084; }
 
-    .voice-wave { display: flex; align-items: center; gap: 3px; height: 26px; margin: 6px 0 8px; justify-content: center; }
-    .bar { width: 3px; background: var(--gold); border-radius: 99px; transition: height 0.2s; }
-    .voice-ctrl { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; }
-    .rec-btn { background: #161514; color: #dec084; border: none; border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .play-voice-btn { background: var(--gold-soft); color: #8c6a2b; border: none; border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    /* 공통 카드 */
+    .card-box {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 14px; margin-bottom: 12px;
+    }
+    .box-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 13px; font-weight: 800; }
+    .box-head strong { font-size: 11.5px; color: var(--gold); }
 
-    .vision-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin-bottom: 10px; }
+    /* 루틴 요약 스트립 */
+    .routine-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px;
+    }
+    .r-pill {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+      padding: 8px 6px; text-align: center; font-size: 11px; font-weight: 700; color: var(--muted);
+    }
+    .r-pill.done { background: var(--gold-soft); border-color: var(--gold); color: var(--ink); }
+
+    /* 비전보드 */
     .vision-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .v-card {
       border-radius: 12px; padding: 10px 8px; aspect-ratio: 3 / 4; min-height: 124px;
@@ -132,128 +130,132 @@
     .v3 { background: linear-gradient(145deg, #4b3d2b, #231c14); }
     .v-ico { font-size: 18px; }
 
-    .media-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin-bottom: 10px; }
-    .media-head { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .play-btn { width: 36px; height: 36px; border-radius: 10px; background: var(--ink); color: #dec084; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
-    .media-info { flex: 1; }
-    .media-kicker { font-size: 10px; font-weight: 700; color: var(--gold); }
-    .media-title { font-size: 12.5px; font-weight: 700; }
-    .media-time { font-size: 11px; color: var(--muted); font-weight: 600; }
-    .yt-embed-wrap { position: relative; width: 100%; padding-bottom: 56.25%; margin-top: 9px; border-radius: 12px; overflow: hidden; background: #141312; }
-    .yt-embed-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
-    .media-prog { height: 4px; background: #efece6; border-radius: 99px; margin-top: 8px; overflow: hidden; }
-    .media-fill { height: 100%; width: 0%; background: var(--gold); transition: width 0.3s; }
-    .yt-chips { display: flex; gap: 6px; margin-top: 9px; }
-    .yt-c { flex: 1; text-align: center; font-size: 11px; font-weight: 600; padding: 6px; border-radius: 8px; background: #f6f4ef; color: var(--muted); cursor: pointer; }
-    .yt-c.on { background: var(--gold-soft); color: #8c6a2b; font-weight: 700; }
+    /* 내 음성 & 주파수 & 유튜브 */
+    .voice-wave { display: flex; align-items: center; gap: 3px; height: 24px; margin: 6px 0 10px; justify-content: center; }
+    .bar { width: 3px; background: var(--gold); border-radius: 99px; transition: height 0.2s; }
+    .voice-ctrl { display: flex; justify-content: space-between; align-items: center; }
+    .rec-btn { background: var(--ink); color: #dec084; border: none; border-radius: 9px; padding: 7px 12px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    body.dark .rec-btn { background: #dec084; color: #161514; }
+    .play-voice-btn { background: var(--gold-soft); color: #8c6a2b; border: none; border-radius: 9px; padding: 7px 12px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    body.dark .play-voice-btn { color: #dec084; }
 
-    .feed-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin-bottom: 10px; }
-    .add-row { display: flex; gap: 6px; margin-bottom: 8px; }
-    .add-input { flex: 1; background: #f6f4ef; border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px; font-size: 12px; color: var(--ink); }
-    .add-btn { background: var(--ink); color: #dec084; border: none; border-radius: 9px; padding: 0 11px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
-    .feed-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid #f2efe9; font-size: 12px; }
-    .feed-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .feed-user { font-weight: 700; color: var(--muted); font-size: 11px; display: block; }
-    .feed-txt { font-weight: 600; color: var(--ink); }
-    .heart { font-size: 11px; font-weight: 700; color: #b8924a; background: var(--gold-soft); padding: 4px 9px; border-radius: 999px; white-space: nowrap; cursor: pointer; border: none; }
+    .pro-tag { display: inline-block; background: #161514; color: #dec084; font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 99px; margin-left: 4px; }
+    body.dark .pro-tag { background: #dec084; color: #161514; }
+    .freq-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0; }
+    .freq-btn {
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+      border-radius: 10px; padding: 8px 4px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .freq-btn.on { background: var(--ink); color: #dec084; border-color: var(--ink); }
+    body.dark .freq-btn.on { background: #dec084; color: #161514; border-color: #dec084; }
+    .timer-row { display: flex; gap: 6px; align-items: center; margin-top: 8px; }
+    .t-pill { border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 8px; padding: 6px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .t-pill.on { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
 
-    /* 로그인 모달 */
+    .mood-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
+    .mood-bar::-webkit-scrollbar { display: none; }
+    .mood-chip {
+      flex-shrink: 0; border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+      border-radius: 999px; padding: 6px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .mood-chip.active { background: var(--ink); color: #dec084; border-color: var(--ink); }
+    body.dark .mood-chip.active { background: #dec084; color: #161514; }
+    .yt-embed-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #141312; margin: 8px 0; }
+    .yt-embed-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .yt-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .yt-c { flex-shrink: 0; font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); cursor: pointer; }
+    .yt-c.on { background: var(--gold-soft); color: var(--gold); border-color: rgba(184,146,74,0.4); }
+
+    /* 30일 플랜 & 기록장 */
+    .inp-row { display: flex; gap: 6px; margin-bottom: 8px; }
+    .inp {
+      flex: 1; min-width: 0; background: var(--bg); border: 1px solid var(--line); color: var(--ink);
+      border-radius: 10px; padding: 9px 11px; font-size: 12.5px;
+    }
+    .btn-sm { background: var(--ink); color: #dec084; border: none; border-radius: 10px; padding: 9px 13px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    body.dark .btn-sm { background: #dec084; color: #161514; }
+    .plan-out { background: var(--bg); border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: 12px; line-height: 1.55; display: none; max-height: 300px; overflow-y: auto; }
+    .plan-out.show { display: block; }
+    .plan-day { padding: 6px 0; border-bottom: 1px dashed var(--line); }
+    .plan-day:last-child { border-bottom: none; }
+    .plan-day b { color: var(--gold); margin-right: 4px; }
+    .plan-lock { margin-top: 8px; padding: 9px; border-radius: 10px; background: var(--gold-soft); font-size: 11.5px; font-weight: 700; text-align: center; cursor: pointer; color: var(--gold); }
+
+    .feed-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); font-size: 12.5px; gap: 8px; }
+    .feed-row:first-child { border-top: none; }
+    .feed-user { font-weight: 700; color: var(--gold); margin-right: 6px; font-size: 11px; }
+    .del-btn { background: var(--bg); border: 1px solid var(--line); color: var(--muted); border-radius: 99px; padding: 3px 9px; font-size: 10.5px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+
+    /* Pro 배너 */
+    .pro-banner {
+      background: linear-gradient(145deg, #1b1a18 0%, #111110 100%);
+      color: #faf8f5; border-radius: 16px; padding: 13px 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px;
+    }
+    .pro-banner h4 { font-size: 13px; font-weight: 800; color: #dec084; margin-bottom: 2px; }
+    .pro-banner p { font-size: 11px; color: #c7c2b8; }
+    .pro-cta { background: #dec084; color: #161514; border: none; border-radius: 9px; padding: 8px 12px; font-size: 11.5px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+
+    /* 모달 & 스포트라이트 & 하단 탭 */
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(16, 15, 14, 0.55);
+      position: fixed; inset: 0; background: rgba(16, 15, 14, 0.6);
       display: none; align-items: center; justify-content: center; z-index: 120; padding: 16px;
     }
     .modal-bg.open { display: flex; }
     .modal {
       background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-      padding: 18px; width: 100%; max-width: 360px; box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+      padding: 18px; width: 100%; max-width: 360px; box-shadow: 0 20px 45px rgba(0,0,0,0.28);
     }
     .modal h3 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
     .modal p { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
     .m-inp {
-      width: 100%; background: #f6f4ef; border: 1px solid var(--line);
+      width: 100%; background: var(--bg); border: 1px solid var(--line); color: var(--ink);
       border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-bottom: 8px;
     }
     .m-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
     .m-btn { border: none; border-radius: 10px; padding: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
     .m-btn.pri { background: var(--ink); color: #dec084; }
-    .m-btn.sec { background: #efece6; color: var(--ink); }
+    body.dark .m-btn.pri { background: #dec084; color: #161514; }
+    .m-btn.sec { background: var(--bg); border: 1px solid var(--line); color: var(--ink); }
+    .acct-box {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+      padding: 11px 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .acct-info { font-size: 12.5px; font-weight: 800; }
+    .acct-info small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .copy-btn { background: var(--ink); color: #dec084; border: none; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
 
-    /* 스포트라이트 튜토리얼 */
-    .spot-overlay { position: fixed; inset: 0; background: rgba(10, 10, 10, 0.76); z-index: 110; display: none; }
+    .spot-overlay { position: fixed; inset: 0; background: rgba(10, 10, 10, 0.78); z-index: 110; display: none; }
     .spot-overlay.open { display: block; }
-    .spot-focus { position: relative !important; z-index: 115 !important; box-shadow: 0 0 0 3px #dec084, 0 16px 40px rgba(0,0,0,0.55) !important; }
+    .spot-focus { position: relative !important; z-index: 115 !important; box-shadow: 0 0 0 3px #dec084, 0 16px 40px rgba(0,0,0,0.55) !important; border-radius: 14px; }
     .spot-tip {
-      position: fixed; left: 50%; transform: translateX(-50%); bottom: 24px;
-      width: calc(100% - 28px); max-width: 412px; z-index: 120;
+      position: fixed; left: 50%; transform: translateX(-50%); bottom: 82px;
+      width: calc(100% - 32px); max-width: 408px; z-index: 120;
       background: var(--card); border: 1.5px solid #dec084; border-radius: 16px;
       padding: 14px 16px; box-shadow: 0 16px 40px rgba(0,0,0,0.4); display: none;
     }
     .spot-tip.open { display: block; }
     .spot-tip h4 { font-size: 14px; font-weight: 800; margin: 4px 0; }
-    .spot-tip p { font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.45; }
-
-    /* Pro 배너 & 계좌박스 */
-    .pro-banner {
-      background: linear-gradient(145deg, #1b1a18 0%, #111110 100%);
-      color: #faf8f5; border-radius: 16px; padding: 13px 14px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      margin-bottom: 10px;
-    }
-    .pro-banner h4 { font-size: 13px; font-weight: 800; color: #dec084; margin-bottom: 2px; }
-    .pro-banner p { font-size: 11px; color: #c7c2b8; }
-    .pro-cta { background: #dec084; color: #161514; border: none; border-radius: 9px; padding: 8px 12px; font-size: 11.5px; font-weight: 800; white-space: nowrap; cursor: pointer; }
-    .acct-box {
-      background: #f6f4ef; border: 1px solid var(--line); border-radius: 12px;
-      padding: 11px 12px; margin-bottom: 10px;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .acct-info { font-size: 12.5px; font-weight: 800; color: var(--ink); }
-    .acct-info small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
-    .copy-btn { background: var(--ink); color: #dec084; border: none; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
-
-    /* Pro 사운드 & 30일 플랜 */
-    .pro-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin-bottom: 10px; }
-    .pro-tag { display: inline-block; background: #161514; color: #dec084; font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 99px; margin-left: 5px; }
-    .freq-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0; }
-    .freq-btn {
-      border: 1px solid var(--line); background: #f6f4ef; color: var(--ink);
-      border-radius: 10px; padding: 7px 4px; font-size: 11px; font-weight: 700; cursor: pointer; text-align: center;
-    }
-    .freq-btn.on { background: #161514; color: #dec084; border-color: #161514; }
-    .timer-row { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
-    .t-pill { border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .t-pill.on { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
-    .plan-out { background: #f6f4ef; border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: 12px; line-height: 1.55; display: none; max-height: 300px; overflow-y: auto; }
-    .plan-day { padding: 6px 0; border-bottom: 1px dashed var(--line); }
-    .plan-day:last-child { border-bottom: none; }
-    .plan-day b { color: var(--gold); margin-right: 4px; }
-    .plan-out.show { display: block; }
-    .plan-lock { margin-top: 8px; padding: 9px; border-radius: 10px; background: rgba(184, 146, 74, 0.14); font-size: 11.5px; font-weight: 700; text-align: center; cursor: pointer; color: #8c6a2b; }
-    body.dark .freq-btn { background: #23211e; color: var(--ink); }
-    body.dark .freq-btn.on { background: #dec084; color: #161514; }
-    body.dark .plan-out { background: #23211e; color: var(--ink); }
-    body.dark .pro-tag { background: #dec084; color: #161514; }
-
-    .toast {
-      position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
-      background: rgba(22, 21, 20, 0.92); color: #faf8f5;
-      padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
-      opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 99; white-space: nowrap;
-    }
-    .toast.show { opacity: 1; }
+    .spot-tip p { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
 
     .tabbar {
       position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-      width: 100%; max-width: 440px;
-      background: rgba(250, 248, 245, 0.96);
-      backdrop-filter: blur(8px);
-      border-top: 1px solid var(--line);
-      display: grid; grid-template-columns: repeat(5, 1fr);
-      padding: 8px 0 10px; text-align: center;
+      width: 100%; max-width: 440px; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px 12px; z-index: 90;
     }
-    .tb-item { font-size: 10px; font-weight: 600; color: var(--muted); cursor: pointer; }
-    .tb-item.on { color: var(--ink); font-weight: 800; }
-    .tb-ico { font-size: 16px; display: block; margin-bottom: 1px; }
+    body.dark .tabbar { background: rgba(20, 19, 17, 0.94); }
+    .tb-item { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; font-weight: 700; color: var(--muted); cursor: pointer; }
+    .tb-item.on { color: var(--ink); }
+    .tb-ico { font-size: 16px; }
+
+    .toast {
+      position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%);
+      background: #161514; color: #fff; padding: 10px 15px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 150;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
@@ -261,159 +263,153 @@
   <div class="topbar">
     <div class="brand">Mantra<span>.</span></div>
     <div class="top-right">
-      <div class="pill gold" id="theme-pill" onclick="toggleTheme()" style="cursor:pointer">🌙</div>
-      <div class="pill gold" id="streak-pill">🔥 1일차</div>
+      <div class="pill gold" id="theme-pill" onclick="toggleTheme()">🌙</div>
+      <div class="pill gold" id="streak-pill">🔥 0/3</div>
       <div class="pill dark" id="auth-top-btn" onclick="openAuthModal()">로그인</div>
     </div>
   </div>
 
-  <div class="login-card" id="login-banner">
-    <div class="login-txt" id="login-banner-txt">
-      내 기록·음성·비전보드 저장하기
-      <small>닉네임만 입력하면 1초 만에 시작돼요</small>
-    </div>
-    <div class="login-btns" id="login-banner-btns">
-      <button class="btn-google" onclick="openAuthModal()">1초 가입 · 시작</button>
-    </div>
-  </div>
-
-  <div class="guide-strip">
-    <div class="g-step"><div class="g-num">STEP 1</div><div class="g-txt">내 목소리<br/>녹음·듣기</div></div>
-    <div class="g-step"><div class="g-num">STEP 2</div><div class="g-txt">추천 영상<br/>끝까지 재생</div></div>
-    <div class="g-step"><div class="g-num">STEP 3</div><div class="g-txt">피드 한 줄<br/>자동 체크!</div></div>
-  </div>
-
-  <div class="hero" id="sec-home">
-    <div class="hero-top">
-      <span class="hero-badge">TODAY'S AFFIRMATION</span>
-      <span id="today-label">오늘의 확언</span>
-    </div>
-    <div class="hero-quote" id="hero-quote">“돈과 좋은 기회는 내가 움직일 때마다 자연스럽게 내 쪽으로 모여든다.”</div>
-    <div class="mood-row">
-      <div class="mood-chip active" onclick="setMood('money', this)">💸 돈·재물</div>
-      <div class="mood-chip" onclick="setMood('love', this)">💘 짝사랑·연애</div>
-      <div class="mood-chip" onclick="setMood('luck', this)">🍀 행운·운빨</div>
-      <div class="mood-chip" onclick="setMood('freq', this)">🎵 주파수 명상</div>
-      <div class="mood-chip" onclick="setMood('anxious', this)">😰 불안 진정</div>
-      <div class="mood-chip" onclick="setMood('sleep', this)">🌙 수면 루틴</div>
-    </div>
-  </div>
-
-  <div class="bento" id="sec-voice">
-    <div class="box">
-      <div class="box-head"><span>오늘 루틴</span><strong id="routine-cnt">0 / 3</strong></div>
-      <div class="chk-row" id="task-voice"><div class="dot-c">✓</div><span>내 목소리 녹음</span><em class="auto-hint">자동</em></div>
-      <div class="chk-row" id="task-video"><div class="dot-c">✓</div><span>추천 영상 듣기</span><em class="auto-hint">자동</em></div>
-      <div class="chk-row" id="task-feed"><div class="dot-c">✓</div><span>한 줄 기록하기</span><em class="auto-hint">자동</em></div>
+  <!-- 1. 목표 탭 (미니멀 홈) -->
+  <section class="tab-view active" id="view-home">
+    <div class="hero-clean">
+      <h1>끌어당김,<br/>우주에 빌지 말고 제대로.</h1>
+      <p>소원을 상상만 하면 오히려 멀어져요. 목표를 과정으로 바꾸고, 방해물에 <strong>“언제 → 그러면”</strong> 규칙을 만들어 5초 안에 몸을 움직이세요.</p>
+      <button class="cta-main" id="cta-goal-btn" onclick="openGoalModal()">+ 목표 하나 제대로 만들기</button>
     </div>
 
-    <div class="box">
-      <div class="box-head"><span>🎙️ 내 목소리</span><strong id="voice-status">대기 중</strong></div>
+    <div class="sec-label">
+      <span id="goals-header">제대로 만든 목표 (0)</span>
+      <span id="auth-mini-status" style="color:var(--gold); cursor:pointer;" onclick="openAuthModal()">1초 닉네임 시작 →</span>
+    </div>
+    <div id="goals-list"></div>
+
+    <div class="card-box" style="margin-top:16px;">
+      <div class="box-head"><span>오늘 끌어당김 루틴</span><strong id="routine-cnt">0 / 3</strong></div>
+      <div class="routine-strip">
+        <div class="r-pill" id="r-goal" onclick="openGoalModal()">⚡ 5초 행동</div>
+        <div class="r-pill" id="r-voice" onclick="switchTab('sound')">🎙️ 내 목소리</div>
+        <div class="r-pill" id="r-note" onclick="switchTab('notes')">📝 확언 한 줄</div>
+      </div>
+    </div>
+
+    <div class="pro-banner">
+      <div>
+        <h4 id="pro-banner-title">✨ Mantra Pro · 월 4,900원</h4>
+        <p id="pro-banner-sub">8시간 수면 주파수 · 30일 맞춤 플랜</p>
+      </div>
+      <button class="pro-cta" id="pro-banner-btn" onclick="openProModal()">신청하기</button>
+    </div>
+
+    <div id="pwa-tip" style="display:none; text-align:center; font-size:11px; color:var(--muted); padding:10px 4px 0;">
+      📱 Safari <strong>공유(↑) → 홈 화면에 추가</strong>하면 앱처럼 바로 켜져요
+    </div>
+  </section>
+
+  <!-- 2. 비전 탭 -->
+  <section class="tab-view" id="view-vision">
+    <div class="card-box" id="sec-vision">
+      <div class="box-head"><span>🖼️ 내 비전보드 (목표 3가지)</span><strong onclick="openVisionModal(0)" style="cursor:pointer">+ 사진 변경</strong></div>
+      <div class="vision-grid">
+        <div class="v-card v1" id="v-card-0" onclick="openVisionModal(0)"><span class="v-ico" id="v-ico-0">🏙️</span><span id="v-txt-0">2027 내 작업실</span></div>
+        <div class="v-card v2" id="v-card-1" onclick="openVisionModal(1)"><span class="v-ico" id="v-ico-1">💳</span><span id="v-txt-1">월 500 달성</span></div>
+        <div class="v-card v3" id="v-card-2" onclick="openVisionModal(2)"><span class="v-ico" id="v-ico-2">✈️</span><span id="v-txt-2">도쿄 자유여행</span></div>
+      </div>
+    </div>
+
+    <div class="card-box" id="sec-plan">
+      <div class="box-head"><span>🔮 내 고민 맞춤 30일 플랜 <span class="pro-tag">PRO</span></span><strong>매일 1일씩 오픈</strong></div>
+      <div class="inp-row">
+        <input class="inp" id="plan-name" placeholder="이름/닉네임" style="max-width:105px;" />
+        <select class="inp" id="plan-goal">
+          <option value="money">💰 돈·재물</option>
+          <option value="love">💘 짝사랑·연애</option>
+          <option value="luck">🍀 시험·합격·운빨</option>
+          <option value="calm">🧘 불안 진정</option>
+        </select>
+        <button class="btn-sm" onclick="buildPlan()">생성</button>
+      </div>
+      <div class="plan-out" id="plan-out"></div>
+    </div>
+  </section>
+
+  <!-- 3. 사운드 탭 -->
+  <section class="tab-view" id="view-sound">
+    <div class="card-box" id="sec-voice">
+      <div class="box-head"><span>🎙️ 내 목소리 확언 녹음</span><strong id="voice-status">대기 중</strong></div>
       <div class="voice-wave" id="wave">
-        <div class="bar" style="height:10px"></div>
-        <div class="bar" style="height:20px"></div>
-        <div class="bar" style="height:14px"></div>
-        <div class="bar" style="height:24px"></div>
-        <div class="bar" style="height:12px"></div>
-        <div class="bar" style="height:18px"></div>
-        <div class="bar" style="height:9px"></div>
-        <div class="bar" style="height:22px"></div>
+        <div class="bar" style="height:8px"></div><div class="bar" style="height:18px"></div><div class="bar" style="height:12px"></div>
+        <div class="bar" style="height:22px"></div><div class="bar" style="height:14px"></div><div class="bar" style="height:9px"></div>
+        <div class="bar" style="height:19px"></div><div class="bar" style="height:11px"></div>
       </div>
       <div class="voice-ctrl">
-        <button class="rec-btn" id="rec-btn" onclick="toggleRec()">● 녹음</button>
-        <button class="play-voice-btn" id="play-voice-btn" onclick="playMyVoice()">▶ 듣기</button>
+        <button class="rec-btn" id="rec-btn" onclick="toggleRec()">● 녹음 시작</button>
+        <button class="play-voice-btn" onclick="playMyVoice()">▶ 내 목소리 듣기</button>
+      </div>
+    </div>
+
+    <div class="card-box" id="sec-sleep">
+      <div class="box-head"><span>🎧 광고 없는 수면 주파수 <span class="pro-tag">PRO</span></span><strong id="sleep-status">대기 중</strong></div>
+      <div class="freq-row">
+        <button class="freq-btn on" onclick="pickFreq(432, this)">432Hz</button>
+        <button class="freq-btn" onclick="pickFreq(528, this)">528Hz</button>
+        <button class="freq-btn" onclick="pickFreq(211.44, this)">211Hz</button>
+        <button class="freq-btn" onclick="pickFreq(4096, this)">4096Hz</button>
+      </div>
+      <div class="timer-row">
+        <button class="t-pill on" onclick="pickTimer(3, this)">3분 무료</button>
+        <button class="t-pill" id="t-pill-60" onclick="pickTimer(60, this)">1시간 🔒</button>
+        <button class="t-pill" id="t-pill-480" onclick="pickTimer(480, this)">8시간 🔒</button>
+        <button class="rec-btn" id="sleep-play-btn" style="margin-left:auto" onclick="toggleSleepAudio()">▶ 재생</button>
+      </div>
+    </div>
+
+    <div class="card-box" id="sec-media">
+      <div class="box-head"><span>▶ 주간 추천 영상 큐레이션</span><strong>매주 일요일 업데이트</strong></div>
+      <div class="mood-bar">
+        <div class="mood-chip active" onclick="setMood('money', this)">💰 돈·재물</div>
+        <div class="mood-chip" onclick="setMood('love', this)">💘 짝사랑·연애</div>
+        <div class="mood-chip" onclick="setMood('luck', this)">🍀 행운·운빨</div>
+        <div class="mood-chip" onclick="setMood('freq', this)">🎵 주파수 명상</div>
+        <div class="mood-chip" onclick="setMood('anxious', this)">😰 불안 진정</div>
+        <div class="mood-chip" onclick="setMood('sleep', this)">🌙 수면 루틴</div>
+      </div>
+      <div class="yt-embed-wrap">
+        <iframe id="yt-frame" src="https://www.youtube.com/embed/GYp7lKEgCHU?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="yt-chips">
+        <div class="yt-c on" onclick="setVideo('진쏠미 · 주고 나서 100% 돌려받는 법', 'GYp7lKEgCHU', this)">☀️ 진쏠미</div>
+        <div class="yt-c" onclick="setVideo('부의 확언 10가지 · 매일 듣기', 'UER9BLC0h3I', this)">💸 부의 확언</div>
+        <div class="yt-c" onclick="setVideo('돈과 풍요가 다가오는 부자 확언', 'VXYWctdRGGE', this)">🔥 풍요 확언</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 기록 탭 -->
+  <section class="tab-view" id="view-notes">
+    <div class="card-box" id="sec-feed">
+      <div class="box-head"><span>📝 내 확언 기록장</span><strong id="notes-count">총 0개</strong></div>
+      <div class="inp-row">
+        <input class="inp" id="feed-input" type="text" placeholder="오늘 나에게 남길 확언 한 줄..." />
+        <button class="btn-sm" onclick="addPost()">남기기</button>
+      </div>
+      <div id="feed-list"></div>
+    </div>
+  </section>
+
+  <!-- 모달들 -->
+  <div class="modal-bg" id="goal-modal" onclick="if(event.target===this) closeGoalModal()">
+    <div class="modal">
+      <h3>⚡ 목표 하나 제대로 만들기</h3>
+      <p>상상만 하지 말고, 방해물이 오면 바로 실행할 5초 규칙을 적으세요.</p>
+      <input class="m-inp" id="g-title" type="text" placeholder="목표 (예: 이번 달 50만 원 벌기)" />
+      <input class="m-inp" id="g-if" type="text" placeholder="언제 방해받나요? (예: 누워서 유튜브 켤 때)" />
+      <input class="m-inp" id="g-then" type="text" placeholder="그러면 5초 안에 할 행동 (예: 매물 1개 올리기)" />
+      <div class="m-btns">
+        <button class="m-btn sec" onclick="closeGoalModal()">닫기</button>
+        <button class="m-btn pri" onclick="saveGoal()">규칙 저장</button>
       </div>
     </div>
   </div>
-
-  <div class="vision-box" id="sec-vision">
-    <div class="box-head"><span>🖼️ 내 비전보드 (목표 3가지)</span><strong onclick="openVisionModal(0)" style="cursor:pointer">+ 사진 변경</strong></div>
-    <div class="vision-grid">
-      <div class="v-card v1" id="v-card-0" onclick="openVisionModal(0)"><span class="v-ico" id="v-ico-0">🏙️</span><span id="v-txt-0">2027 내 작업실</span></div>
-      <div class="v-card v2" id="v-card-1" onclick="openVisionModal(1)"><span class="v-ico" id="v-ico-1">💳</span><span id="v-txt-1">월 500 달성</span></div>
-      <div class="v-card v3" id="v-card-2" onclick="openVisionModal(2)"><span class="v-ico" id="v-ico-2">✈️</span><span id="v-txt-2">도쿄 자유여행</span></div>
-    </div>
-  </div>
-
-  <div class="media-box" id="sec-media">
-    <div class="media-head" onclick="toggleMediaPlay()">
-      <div class="play-btn" id="media-play-btn">▶</div>
-      <div class="media-info">
-        <div class="media-kicker">SITE PLAYER · 실제 유튜브 바로 재생</div>
-        <div class="media-title" id="yt-title">진쏠미 · 끌어당김 핵심 영상</div>
-      </div>
-      <div class="media-time" id="yt-time">시청 체크</div>
-    </div>
-    <div class="yt-embed-wrap">
-      <iframe id="yt-frame" src="https://www.youtube.com/embed/GYp7lKEgCHU?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-    </div>
-    <div class="media-prog"><div class="media-fill" id="media-fill"></div></div>
-    <div class="yt-chips">
-      <div class="yt-c on" onclick="setVideo('진쏠미 · 끌어당김 핵심 영상', 'GYp7lKEgCHU', this)">☀️ 진쏠미</div>
-      <div class="yt-c" onclick="setVideo('부의 확언 10가지 · 매일 듣기', 'UER9BLC0h3I', this)">💸 부의 확언</div>
-      <div class="yt-c" onclick="setVideo('돈과 풍요가 다가오는 부자 확언', 'VXYWctdRGGE', this)">🔥 풍요 확언</div>
-    </div>
-  </div>
-
-  <div class="feed-box" id="sec-feed">
-    <div class="box-head"><span>📝 내 확언 기록장</span><strong id="notes-count">총 0개</strong></div>
-    <div class="add-row">
-      <input class="add-input" id="feed-input" type="text" placeholder="오늘 나에게 남길 확언 한 줄..." />
-      <button class="add-btn" onclick="addPost()">남기기</button>
-    </div>
-    <div id="feed-list"></div>
-  </div>
-
-  <div class="pro-card" id="sec-sleep">
-    <div class="box-head">
-      <span>🎧 광고 없는 수면 주파수 <span class="pro-tag">PRO</span></span>
-      <strong id="sleep-status" style="color:var(--muted)">대기 중</strong>
-    </div>
-    <div class="freq-row">
-      <button class="freq-btn on" onclick="pickFreq(432, this)">432Hz</button>
-      <button class="freq-btn" onclick="pickFreq(528, this)">528Hz</button>
-      <button class="freq-btn" onclick="pickFreq(211.44, this)">211Hz</button>
-      <button class="freq-btn" onclick="pickFreq(4096, this)">4096Hz</button>
-    </div>
-    <div class="timer-row">
-      <button class="t-pill on" onclick="pickTimer(3, this)">3분 무료</button>
-      <button class="t-pill" id="t-pill-60" onclick="pickTimer(60, this)">1시간 🔒</button>
-      <button class="t-pill" id="t-pill-480" onclick="pickTimer(480, this)">8시간 🔒</button>
-      <button class="rec-btn" id="sleep-play-btn" style="margin-left:auto" onclick="toggleSleepAudio()">▶ 재생</button>
-    </div>
-  </div>
-
-  <div class="pro-card" id="sec-plan">
-    <div class="box-head">
-      <span>🔮 내 고민 맞춤 30일 플랜 <span class="pro-tag">PRO</span></span>
-      <strong style="color:var(--muted)">1~3일 무료</strong>
-    </div>
-    <div style="display:flex; gap:6px; margin-bottom:6px;">
-      <input class="feed-inp" id="plan-name" placeholder="이름/닉네임" style="max-width:110px;" />
-      <select class="feed-inp" id="plan-goal">
-        <option value="money">💰 돈·재물 끌어당김</option>
-        <option value="love">💘 짝사랑·연애</option>
-        <option value="luck">🍀 시험·합격·운빨</option>
-        <option value="calm">🧘 불안 진정·자존감</option>
-      </select>
-      <button class="feed-btn" onclick="buildPlan()">생성</button>
-    </div>
-    <div class="plan-out" id="plan-out"></div>
-  </div>
-
-  <div class="pro-banner">
-    <div>
-      <h4 id="pro-banner-title">✨ Mantra Pro · 월 4,900원</h4>
-      <p id="pro-banner-sub">8시간 수면 주파수 · 30일 맞춤 플랜 잠금해제</p>
-    </div>
-    <button class="pro-cta" id="pro-banner-btn" onclick="openProModal()">신청하기</button>
-  </div>
-
-  <div id="pwa-tip" style="display:none; text-align:center; font-size:11px; color:var(--muted); padding:6px 4px 2px;">
-    📱 Safari <strong>공유(↑) → 홈 화면에 추가</strong>하면 진짜 앱처럼 아이콘으로 켜져요!
-  </div>
-
-  <div class="toast" id="toast"></div>
 
   <div class="modal-bg" id="auth-modal" onclick="if(event.target===this) closeAuthModal()">
     <div class="modal">
@@ -430,18 +426,18 @@
   <div class="modal-bg" id="pro-modal" onclick="if(event.target===this) closeProModal()">
     <div class="modal">
       <h3>✨ Mantra Pro 신청 (월 4,900원)</h3>
-      <p>아래 계좌로 이체 후 입금자명을 남겨주시면 확인 후 바로 열어드려요.</p>
+      <p>아래 계좌로 이체 후 입금자명을 남겨주시면 확인 후 승인 코드를 드려요.</p>
       <div class="acct-box">
         <div class="acct-info">토스뱅크 1908-4359-3456<small>4,900원 · 예금주 김윤섭</small></div>
         <button class="copy-btn" onclick="copyAcct()">복사</button>
       </div>
-      <input class="m-inp" id="pro-depositor" type="text" placeholder="입금자명 또는 가입 이메일" />
+      <input class="m-inp" id="pro-depositor" type="text" placeholder="입금자명 또는 닉네임" />
       <div class="m-btns" style="margin-bottom:10px;">
         <button class="m-btn sec" onclick="closeProModal()">닫기</button>
         <button class="m-btn pri" onclick="submitPro()">이체 완료</button>
       </div>
       <div style="border-top:1px solid var(--line); padding-top:10px; display:flex; gap:6px;">
-        <input class="m-inp" id="pro-code" type="text" placeholder="승인 코드 입력 (입금 확인 후 안내)" style="margin-bottom:0;" />
+        <input class="m-inp" id="pro-code" type="text" placeholder="승인 코드 입력" style="margin-bottom:0;" />
         <button class="copy-btn" onclick="unlockProWithCode()">해제</button>
       </div>
     </div>
@@ -451,7 +447,7 @@
     <div class="modal">
       <h3 id="vision-modal-title">🖼️ 목표 1 바꾸기</h3>
       <p>목표 문구와 배경 사진을 내 폰에서 골라 바꿀 수 있어요.</p>
-      <input class="m-inp" id="vision-txt-inp" type="text" placeholder="목표 문구 (예: 월 500 달성)" maxlength="24" />
+      <input class="m-inp" id="vision-txt-inp" type="text" placeholder="목표 문구" maxlength="24" />
       <input id="vision-file-inp" type="file" accept="image/*" style="display:none" onchange="onVisionFile(event)" />
       <button class="m-btn sec" style="width:100%; margin-bottom:6px;" onclick="document.getElementById('vision-file-inp').click()">📷 내 사진첩에서 배경 고르기</button>
       <button class="m-btn sec" id="vision-fit-btn" style="width:100%; margin-bottom:8px;" onclick="toggleVisionFit()">🖼️ 사진 비율: 꽉 채우기</button>
@@ -462,77 +458,279 @@
     </div>
   </div>
 
+  <!-- 스포트라이트 튜토리얼 -->
   <div class="spot-overlay" id="spot-overlay"></div>
   <div class="spot-tip" id="spot-tip">
     <div style="display:flex; justify-content:space-between; align-items:center;">
-      <span style="font-size:11px; font-weight:800; color:var(--gold);" id="tut-step-tag">STEP 1 / 3</span>
+      <span style="font-size:11px; font-weight:800; color:var(--gold);" id="tut-step-tag">STEP 1 / 2</span>
       <span style="font-size:11px; color:var(--muted); cursor:pointer;" onclick="finishTut()">건너뛰기</span>
     </div>
-    <h4 id="tut-title">🎙️ 내 목소리 녹음하기</h4>
-    <p id="tut-desc">강조된 카드의 ● 녹음 버튼을 눌러 직접 확언을 녹음해 보세요!</p>
+    <h4 id="tut-title">⚡ 목표를 5초 행동으로 바꾸기</h4>
+    <p id="tut-desc">여기를 눌러 방해물을 이기는 '만약 → 그러면' 규칙을 만들어 보세요!</p>
     <div class="m-btns">
       <button class="m-btn sec" onclick="finishTut()">끝내기</button>
       <button class="m-btn pri" id="tut-next-btn" onclick="nextTut()">다음 →</button>
     </div>
   </div>
 
-  <div class="tabbar">
-    <div class="tb-item on" onclick="navTo('sec-home', this)"><span class="tb-ico">⊞</span>홈</div>
-    <div class="tb-item" onclick="navTo('sec-voice', this)"><span class="tb-ico">🎙️</span>내 음성</div>
-    <div class="tb-item" onclick="navTo('sec-vision', this)"><span class="tb-ico">🖼️</span>비전보드</div>
-    <div class="tb-item" onclick="navTo('sec-media', this)"><span class="tb-ico">▶</span>영상</div>
-    <div class="tb-item" onclick="navTo('sec-feed', this)"><span class="tb-ico">📝</span>기록장</div>
+  <div class="tabbar" id="main-tabbar">
+    <div class="tb-item on" id="tb-home" onclick="switchTab('home')"><span class="tb-ico">⊞</span>목표</div>
+    <div class="tb-item" id="tb-vision" onclick="switchTab('vision')"><span class="tb-ico">🖼️</span>비전</div>
+    <div class="tb-item" id="tb-sound" onclick="switchTab('sound')"><span class="tb-ico">🎧</span>사운드</div>
+    <div class="tb-item" id="tb-notes" onclick="switchTab('notes')"><span class="tb-ico">📝</span>기록</div>
   </div>
 
+  <div class="toast" id="toast"></div>
+
   <script>
-    var todayKey = 'mantra_' + new Date().toISOString().slice(0, 10);
-    var state = { voice: false, video: false, feed: false, posts: [], streak: 1 };
+    var toastTimer = null;
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() { t.classList.remove('show'); }, 2400);
+    }
 
-    function loadState() {
+    function switchTab(name) {
+      document.querySelectorAll('.tab-view').forEach(function(v) { v.classList.remove('active'); });
+      document.querySelectorAll('.tb-item').forEach(function(b) { b.classList.remove('on'); });
+      var vEl = document.getElementById('view-' + name);
+      var bEl = document.getElementById('tb-' + name);
+      if (vEl) vEl.classList.add('active');
+      if (bEl) bEl.classList.add('on');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* 다크모드 */
+    function toggleTheme() {
+      var isDark = document.body.classList.toggle('dark');
+      document.getElementById('theme-pill').textContent = isDark ? '☀️' : '🌙';
+      try { localStorage.setItem('mantra_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+    (function initTheme() {
       try {
-        var saved = JSON.parse(localStorage.getItem(todayKey) || 'null');
-        if (saved) state = saved;
+        if (localStorage.getItem('mantra_theme') === 'dark') {
+          document.body.classList.add('dark');
+          document.getElementById('theme-pill').textContent = '☀️';
+        }
       } catch (e) {}
-      renderRoutine();
-      renderUserPosts();
-    }
-    function saveState() {
-      try { localStorage.setItem(todayKey, JSON.stringify(state)); } catch (e) {}
-    }
+    })();
 
-    function completeTask(key, label) {
-      if (!state[key]) {
-        state[key] = true;
-        saveState();
-        renderRoutine();
-        if (navigator.vibrate) { try { navigator.vibrate([20, 40, 20]); } catch (e) {} }
-        var map = { voice: 'task-voice', video: 'task-video', feed: 'task-feed' };
-        var row = document.getElementById(map[key]);
-        if (row) { row.classList.add('just-done'); }
-        showToast('✅ "' + label + '" 자동 체크 완료!');
-      }
-    }
+    /* 오늘 루틴 상태 */
+    var dNow = new Date();
+    var todayKey = 'mantra_r_' + dNow.getFullYear() + '-' + String(dNow.getMonth() + 1).padStart(2, '0') + '-' + String(dNow.getDate()).padStart(2, '0');
+    var routine = { goal: false, voice: false, note: false };
+    try {
+      var sr = JSON.parse(localStorage.getItem(todayKey) || 'null');
+      if (sr) routine = sr;
+    } catch (e) {}
 
     function renderRoutine() {
-      var map = { voice: 'task-voice', video: 'task-video', feed: 'task-feed' };
-      var count = 0;
-      Object.keys(map).forEach(function(k) {
-        var el = document.getElementById(map[k]);
-        if (state[k]) { el.classList.add('done'); count++; }
-        else { el.classList.remove('done'); }
-      });
-      document.getElementById('routine-cnt').textContent = count + ' / 3';
-      document.getElementById('streak-pill').textContent = count === 3 ? '🔥 오늘 올클리어!' : '🔥 1일차 (' + count + '/3)';
+      var cnt = (routine.goal ? 1 : 0) + (routine.voice ? 1 : 0) + (routine.note ? 1 : 0);
+      document.getElementById('routine-cnt').textContent = cnt + ' / 3';
+      document.getElementById('streak-pill').textContent = cnt === 3 ? '🔥 올클리어!' : '🔥 ' + cnt + '/3';
+      document.getElementById('r-goal').classList.toggle('done', routine.goal);
+      document.getElementById('r-voice').classList.toggle('done', routine.voice);
+      document.getElementById('r-note').classList.toggle('done', routine.note);
+    }
+    function markRoutine(key, label) {
+      if (!routine[key]) {
+        routine[key] = true;
+        try { localStorage.setItem(todayKey, JSON.stringify(routine)); } catch (e) {}
+        renderRoutine();
+        if (navigator.vibrate) { try { navigator.vibrate([20, 40, 20]); } catch (e) {} }
+        showToast('✅ "' + label + '" 완료 체크!');
+      }
+    }
+    renderRoutine();
+
+    /* 목표 + 만약→그러면 + 5초 실행 */
+    var goals = [];
+    try { goals = JSON.parse(localStorage.getItem('mantra_goals') || '[]'); } catch (e) { goals = []; }
+    function saveGoals() { try { localStorage.setItem('mantra_goals', JSON.stringify(goals)); } catch (e) {} }
+    function openGoalModal() { document.getElementById('goal-modal').classList.add('open'); }
+    function closeGoalModal() { document.getElementById('goal-modal').classList.remove('open'); }
+
+    function saveGoal() {
+      var title = document.getElementById('g-title').value.trim();
+      var ifTxt = document.getElementById('g-if').value.trim();
+      var thenTxt = document.getElementById('g-then').value.trim();
+      if (!title || !thenTxt) return showToast('목표와 5초 행동을 적어주세요!');
+      goals.unshift({ title: title, ifTxt: ifTxt || '망설여질 때', thenTxt: thenTxt, done: false });
+      saveGoals();
+      renderGoals();
+      document.getElementById('g-title').value = '';
+      document.getElementById('g-if').value = '';
+      document.getElementById('g-then').value = '';
+      closeGoalModal();
+      markRoutine('goal', '행동 규칙 만들기');
     }
 
-    var quotes = {
-      money: "“돈과 좋은 기회는 내가 움직일 때마다 자연스럽게 내 쪽으로 모여든다.”",
-      love: "“내가 진심으로 원하는 인연은 가장 자연스럽고 기분 좋은 타이밍에 다가온다.”",
-      luck: "“오늘 하루, 생각지도 못한 반가운 행운과 좋은 소식이 내 편이 되어준다.”",
-      freq: "“고요한 주파수와 함께 내 안의 에너지가 가장 맑고 높은 상태로 맞춰진다.”",
-      anxious: "“조급해하지 않아도 괜찮다. 모든 흐름은 이미 내게 유리하게 맞춰지고 있다.”",
-      sleep: "“오늘도 충분했다. 잠든 사이에도 내가 바라는 일들이 조용히 준비되고 있다.”"
-    };
+    function startFiveSec(btn, idx) {
+      if (btn.dataset.running === '1') return;
+      btn.dataset.running = '1';
+      var sec = 5;
+      btn.textContent = sec + '초...';
+      var iv = setInterval(function() {
+        sec--;
+        if (sec > 0) {
+          btn.textContent = sec + '초...';
+        } else {
+          clearInterval(iv);
+          btn.dataset.running = '0';
+          btn.textContent = '⚡ 지금 움직이세요!';
+          if (navigator.vibrate) { try { navigator.vibrate([40, 30, 40]); } catch (e) {} }
+          markRoutine('goal', '5초 실행');
+          setTimeout(function() { btn.textContent = '⚡ 5초 시작'; }, 2500);
+        }
+      }, 1000);
+    }
+
+    function renderGoals() {
+      var list = document.getElementById('goals-list');
+      document.getElementById('goals-header').textContent = '제대로 만든 목표 (' + goals.length + ')';
+      list.innerHTML = '';
+      if (goals.length === 0) {
+        list.innerHTML = '<div class="empty-box">아직 만들어둔 목표가 없어요.<br/>매일 미루던 그 한 가지로, 끌어당김을 행동으로 바꿔보세요.</div>';
+        return;
+      }
+      goals.forEach(function(g, idx) {
+        var card = document.createElement('div');
+        card.className = 'goal-card' + (g.done ? ' done' : '');
+        card.innerHTML =
+          '<div class="goal-top"><div class="goal-title"></div><button class="del-btn">삭제</button></div>' +
+          '<div class="goal-rule"><b>언제</b> <span class="g-if"></span><br/><b>→ 그러면</b> <span class="g-then"></span></div>' +
+          '<div class="goal-actions"><button class="g-btn pri">⚡ 5초 시작</button><button class="g-btn">' + (g.done ? '✓ 완료됨' : '완료 체크') + '</button></div>';
+        card.querySelector('.goal-title').textContent = g.title;
+        card.querySelector('.g-if').textContent = g.ifTxt;
+        card.querySelector('.goal-then').textContent = g.thenTxt;
+        card.querySelector('.del-btn').onclick = function() { goals.splice(idx, 1); saveGoals(); renderGoals(); };
+        var btns = card.querySelectorAll('.g-btn');
+        btns[0].onclick = function() { startFiveSec(btns[0], idx); };
+        btns[1].onclick = function() {
+          goals[idx].done = !goals[idx].done;
+          saveGoals();
+          renderGoals();
+          if (goals[idx].done) markRoutine('goal', '목표 실행 완료');
+        };
+        list.appendChild(card);
+      });
+    }
+    renderGoals();
+
+    /* 비전보드 */
+    var visionSlots = [
+      { ico: '🏙️', text: '2027 내 작업실', img: '', fit: 'cover' },
+      { ico: '💳', text: '월 500 달성', img: '', fit: 'cover' },
+      { ico: '✈️', text: '도쿄 자유여행', img: '', fit: 'cover' }
+    ];
+    var activeVisionIdx = 0, pendingVisionImg = null, pendingVisionFit = 'cover';
+    try {
+      var sv = JSON.parse(localStorage.getItem('mantra_vision') || 'null');
+      if (sv && Array.isArray(sv) && sv.length === 3) visionSlots = sv;
+    } catch (e) {}
+
+    function renderVision() {
+      visionSlots.forEach(function(s, i) {
+        var card = document.getElementById('v-card-' + i);
+        var txt = document.getElementById('v-txt-' + i);
+        var ico = document.getElementById('v-ico-' + i);
+        if (!card) return;
+        txt.textContent = s.text;
+        ico.textContent = s.ico;
+        if (s.img) {
+          card.style.backgroundImage = 'linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.65)), url(' + s.img + ')';
+          card.style.backgroundSize = s.fit === 'contain' ? 'contain' : 'cover';
+          card.style.justifyContent = 'flex-end';
+          ico.style.display = 'none';
+        } else {
+          card.style.backgroundImage = '';
+          card.style.justifyContent = 'space-between';
+          ico.style.display = '';
+        }
+      });
+    }
+    function openVisionModal(idx) {
+      activeVisionIdx = idx;
+      pendingVisionImg = visionSlots[idx].img || '';
+      pendingVisionFit = visionSlots[idx].fit || 'cover';
+      document.getElementById('vision-modal-title').textContent = '🖼️ 목표 ' + (idx + 1) + ' 바꾸기';
+      document.getElementById('vision-txt-inp').value = visionSlots[idx].text;
+      document.getElementById('vision-fit-btn').textContent = pendingVisionFit === 'contain' ? '🖼️ 사진 비율: 전체 보기' : '🖼️ 사진 비율: 꽉 채우기';
+      document.getElementById('vision-modal').classList.add('open');
+    }
+    function closeVisionModal() { document.getElementById('vision-modal').classList.remove('open'); }
+    function toggleVisionFit() {
+      pendingVisionFit = pendingVisionFit === 'contain' ? 'cover' : 'contain';
+      document.getElementById('vision-fit-btn').textContent = pendingVisionFit === 'contain' ? '🖼️ 사진 비율: 전체 보기' : '🖼️ 사진 비율: 꽉 채우기';
+    }
+    function onVisionFile(e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        var img = new Image();
+        img.onload = function() {
+          var scale = Math.min(1, 540 / img.width);
+          var c = document.createElement('canvas');
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          pendingVisionImg = c.toDataURL('image/jpeg', 0.78);
+          showToast('📷 사진 선택 완료! 저장하기를 눌러주세요');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+    function saveVisionSlot() {
+      var val = document.getElementById('vision-txt-inp').value.trim();
+      if (val) visionSlots[activeVisionIdx].text = val;
+      if (pendingVisionImg !== null) visionSlots[activeVisionIdx].img = pendingVisionImg;
+      visionSlots[activeVisionIdx].fit = pendingVisionFit;
+      try { localStorage.setItem('mantra_vision', JSON.stringify(visionSlots)); } catch (e) {}
+      renderVision();
+      closeVisionModal();
+      showToast('✨ 비전보드가 저장됐어요!');
+    }
+    renderVision();
+
+    /* 내 목소리 녹음 */
+    var recording = false, mediaRec = null, chunks = [], audioUrl = null, waveTimer = null;
+    function animateWave(on) {
+      clearInterval(waveTimer);
+      var bars = document.querySelectorAll('#wave .bar');
+      if (!on) return;
+      waveTimer = setInterval(function() {
+        bars.forEach(function(b) { b.style.height = (6 + Math.floor(Math.random() * 20)) + 'px'; });
+      }, 180);
+    }
+    function toggleRec() {
+      var btn = document.getElementById('rec-btn');
+      var st = document.getElementById('voice-status');
+      if (!recording) {
+        recording = true; btn.textContent = '■ 중지'; st.textContent = '녹음 중...'; animateWave(true);
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
+            chunks = []; mediaRec = new MediaRecorder(stream);
+            mediaRec.ondataavailable = function(e) { if (e.data.size > 0) chunks.push(e.data); };
+            mediaRec.onstop = function() { audioUrl = URL.createObjectURL(new Blob(chunks)); stream.getTracks().forEach(function(t) { t.stop(); }); };
+            mediaRec.start();
+          }).catch(function() { showToast('마이크 권한 없이 데모 녹음으로 진행해요 🎙️'); });
+        }
+      } else {
+        recording = false; btn.textContent = '● 녹음 시작'; st.textContent = '저장 완료'; animateWave(false);
+        if (mediaRec && mediaRec.state !== 'inactive') mediaRec.stop();
+        markRoutine('voice', '내 목소리 녹음');
+      }
+    }
+    function playMyVoice() {
+      if (audioUrl) { new Audio(audioUrl).play(); showToast('녹음한 내 목소리를 재생해요 🎧'); }
+      else showToast('먼저 ● 녹음 시작을 눌러 목소리를 저장해 보세요!');
+    }
+
+    /* 유튜브 큐레이션 (6카테고리 18영상) */
     var videosByMood = {
       money: [
         { chip: "☀️ 진쏠미", title: "진쏠미 · 주고 나서 100% 돌려받는 법", vid: "GYp7lKEgCHU" },
@@ -565,153 +763,49 @@
         { chip: "☁️ 100가지 확언", title: "편안한 잠을 위한 위로의 확언 100가지", vid: "3e8JS5MU1hQ" }
       ]
     };
+    function setVideo(title, vid, el) {
+      document.querySelectorAll('.yt-c').forEach(function(c) { c.classList.remove('on'); });
+      if (el) el.classList.add('on');
+      document.getElementById('yt-frame').src = 'https://www.youtube.com/embed/' + vid + '?rel=0';
+    }
     function setMood(key, el) {
       document.querySelectorAll('.mood-chip').forEach(function(c) { c.classList.remove('active'); });
       el.classList.add('active');
-      document.getElementById('hero-quote').textContent = quotes[key];
       var vids = videosByMood[key] || videosByMood.money;
       var chips = document.querySelectorAll('.yt-chips .yt-c');
       vids.forEach(function(v, i) {
         if (chips[i]) {
           chips[i].textContent = v.chip;
           chips[i].setAttribute('onclick', "setVideo('" + v.title.replace(/'/g, "\\'") + "', '" + v.vid + "', this)");
-          if (i === 0) chips[i].classList.add('on');
-          else chips[i].classList.remove('on');
+          if (i === 0) chips[i].classList.add('on'); else chips[i].classList.remove('on');
         }
       });
       setVideo(vids[0].title, vids[0].vid, chips[0]);
     }
 
-    /* 내 목소리 녹음 (실제 마이크 지원 + 미지원 시 시뮬레이션 fallback) */
-    var recording = false, mediaRec = null, chunks = [], audioUrl = null, waveTimer = null;
-    function animateWave(on) {
-      clearInterval(waveTimer);
-      var bars = document.querySelectorAll('#wave .bar');
-      if (!on) return;
-      waveTimer = setInterval(function() {
-        bars.forEach(function(b) { b.style.height = (6 + Math.floor(Math.random() * 20)) + 'px'; });
-      }, 180);
-    }
-    function toggleRec() {
-      var btn = document.getElementById('rec-btn');
-      var st = document.getElementById('voice-status');
-      if (!recording) {
-        recording = true;
-        btn.textContent = '■ 중지';
-        st.textContent = '녹음 중...';
-        animateWave(true);
-        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-          navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
-            chunks = [];
-            mediaRec = new MediaRecorder(stream);
-            mediaRec.ondataavailable = function(e) { if (e.data.size > 0) chunks.push(e.data); };
-            mediaRec.onstop = function() {
-              audioUrl = URL.createObjectURL(new Blob(chunks));
-              stream.getTracks().forEach(function(t) { t.stop(); });
-            };
-            mediaRec.start();
-          }).catch(function() {
-            showToast('마이크 권한 없이 데모 녹음으로 진행해요 🎙️');
-          });
-        }
-      } else {
-        recording = false;
-        btn.textContent = '● 녹음';
-        st.textContent = '저장 완료';
-        animateWave(false);
-        if (mediaRec && mediaRec.state !== 'inactive') mediaRec.stop();
-        completeTask('voice', '내 목소리 녹음');
-      }
-    }
-    function playMyVoice() {
-      if (audioUrl) {
-        new Audio(audioUrl).play();
-        showToast('녹음한 내 목소리를 재생해요 🎧');
-      } else {
-        showToast('먼저 ● 녹음을 눌러 목소리를 저장해 보세요!');
-      }
-    }
-
-    /* 추천 영상 재생 -> 완료 시 자동 체크 */
-    var mediaPlaying = false, mediaTimer = null, mediaPct = 0;
-    function toggleMediaPlay() {
-      var btn = document.getElementById('media-play-btn');
-      var tm = document.getElementById('yt-time');
-      var fill = document.getElementById('media-fill');
-      if (!mediaPlaying) {
-        mediaPlaying = true;
-        btn.textContent = '⏸';
-        showToast('재생 시작! 다 들으면 루틴이 자동 체크돼요 ▶');
-        mediaTimer = setInterval(function() {
-          mediaPct += 20;
-          fill.style.width = Math.min(mediaPct, 100) + '%';
-          tm.textContent = Math.min(mediaPct, 100) + '%';
-          if (mediaPct >= 100) {
-            clearInterval(mediaTimer);
-            mediaPlaying = false;
-            btn.textContent = '✓';
-            tm.textContent = '완료';
-            completeTask('video', '추천 영상 듣기');
-          }
-        }, 600);
-      } else {
-        mediaPlaying = false;
-        clearInterval(mediaTimer);
-        btn.textContent = '▶';
-      }
-    }
-    function setVideo(title, vid, el) {
-      document.querySelectorAll('.yt-c').forEach(function(c) { c.classList.remove('on'); });
-      el.classList.add('on');
-      document.getElementById('yt-title').textContent = title;
-      var frame = document.getElementById('yt-frame');
-      if (frame && vid) frame.src = 'https://www.youtube.com/embed/' + vid + '?rel=0';
-      mediaPct = 0;
-      document.getElementById('media-fill').style.width = '0%';
-      document.getElementById('yt-time').textContent = '시청 체크';
-      document.getElementById('media-play-btn').textContent = '▶';
-    }
-
-    /* 내 확언 기록장 (영구 저장) */
+    /* 내 확언 기록장 */
     var myNotes = [];
     try { myNotes = JSON.parse(localStorage.getItem('mantra_my_notes') || '[]'); } catch (e) { myNotes = []; }
-
-    function saveMyNotes() {
-      try { localStorage.setItem('mantra_my_notes', JSON.stringify(myNotes)); } catch (e) {}
-    }
-
+    function saveMyNotes() { try { localStorage.setItem('mantra_my_notes', JSON.stringify(myNotes)); } catch (e) {} }
     function renderUserPosts() {
       var list = document.getElementById('feed-list');
       var cnt = document.getElementById('notes-count');
-      if (!list) return;
       if (cnt) cnt.textContent = '총 ' + myNotes.length + '개';
       list.innerHTML = '';
       if (myNotes.length === 0) {
-        list.innerHTML = '<div style="font-size:11.5px; color:var(--muted); text-align:center; padding:12px 0;">아직 쓴 확언이 없어요. 오늘 첫 확언을 남겨보세요 ✨</div>';
+        list.innerHTML = '<div style="font-size:12px; color:var(--muted); text-align:center; padding:16px 0;">아직 쓴 확언이 없어요. 오늘 첫 확언을 남겨보세요 ✨</div>';
         return;
       }
       myNotes.forEach(function(item, idx) {
         var row = document.createElement('div');
         row.className = 'feed-row';
         var left = document.createElement('div');
-        var dt = document.createElement('span');
-        dt.className = 'feed-user';
-        dt.textContent = item.date;
-        var tx = document.createElement('span');
-        tx.className = 'feed-txt';
-        tx.textContent = item.text;
-        left.appendChild(dt);
-        left.appendChild(tx);
-        var del = document.createElement('button');
-        del.className = 'heart';
-        del.textContent = '삭제';
-        del.onclick = function() {
-          myNotes.splice(idx, 1);
-          saveMyNotes();
-          renderUserPosts();
-        };
-        row.appendChild(left);
-        row.appendChild(del);
+        var dt = document.createElement('span'); dt.className = 'feed-user'; dt.textContent = item.date;
+        var tx = document.createElement('span'); tx.textContent = item.text;
+        left.appendChild(dt); left.appendChild(tx);
+        var del = document.createElement('button'); del.className = 'del-btn'; del.textContent = '삭제';
+        del.onclick = function() { myNotes.splice(idx, 1); saveMyNotes(); renderUserPosts(); };
+        row.appendChild(left); row.appendChild(del);
         list.appendChild(row);
       });
     }
@@ -722,284 +816,25 @@
       var now = new Date();
       var stamp = (now.getMonth() + 1) + '.' + now.getDate() + ' ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
       myNotes.unshift({ date: stamp, text: val });
-      saveMyNotes();
-      renderUserPosts();
-      inp.value = '';
-      completeTask('feed', '한 줄 기록하기');
+      saveMyNotes(); renderUserPosts(); inp.value = '';
+      markRoutine('note', '확언 한 줄 기록');
     }
     renderUserPosts();
 
-    function navTo(id, el) {
-      document.querySelectorAll('.tb-item').forEach(function(t) { t.classList.remove('on'); });
-      el.classList.add('on');
-      document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    var toastTimer;
-    function showToast(msg) {
-      var t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(function() { t.classList.remove('show'); }, 2400);
-    }
-
-    var SUPABASE_URL = 'https://znqyzdsyzdvwwakjurmm.supabase.co';
-    var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpucXl6ZHN5emR2d3dha2p1cm1tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NzUwMDAsImV4cCI6MjExMTQ1MTAwMH0.of-uCvbng13hUD9xeJkRZNFK6xC8zHuEkWAzOZw1FhY';
-    var sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-
+    /* Pro & 수면 주파수 & 30일 플랜 */
     var isPro = false;
     try { isPro = localStorage.getItem('mantra_pro_active') === '1'; } catch (e) {}
-
     function refreshProUI() {
-      var title = document.getElementById('pro-banner-title');
-      var sub = document.getElementById('pro-banner-sub');
-      var btn = document.getElementById('pro-banner-btn');
       if (isPro) {
-        if (title) title.textContent = '👑 Mantra Pro 이용 중';
-        if (sub) sub.textContent = '8시간 수면 주파수 · 30일 맞춤 플랜 모두 열렸어요';
-        if (btn) { btn.textContent = '활성화됨'; btn.disabled = true; }
-        var p60 = document.getElementById('t-pill-60');
-        var p480 = document.getElementById('t-pill-480');
-        if (p60) p60.textContent = '1시간';
-        if (p480) p480.textContent = '8시간';
+        document.getElementById('pro-banner-title').textContent = '👑 Mantra Pro 이용 중';
+        document.getElementById('pro-banner-sub').textContent = '8시간 수면 주파수 · 30일 맞춤 플랜 모두 열렸어요';
+        var b = document.getElementById('pro-banner-btn'); b.textContent = '활성화됨'; b.disabled = true;
+        document.getElementById('t-pill-60').textContent = '1시간';
+        document.getElementById('t-pill-480').textContent = '8시간';
       }
     }
     refreshProUI();
 
-    function unlockProWithCode() {
-      var code = (document.getElementById('pro-code').value || '').trim().toUpperCase();
-      if (code === 'MANTRA4900' || code === 'PRO2026') {
-        isPro = true;
-        try { localStorage.setItem('mantra_pro_active', '1'); } catch (e) {}
-        refreshProUI();
-        closeProModal();
-        showToast('👑 Mantra Pro가 활성화됐어요! 모든 기능이 열렸습니다');
-      } else {
-        showToast('승인 코드가 맞지 않아요. 입금 확인 후 받은 코드를 입력해 주세요');
-      }
-    }
-
-    var sleepCtx = null, sleepOsc = null, sleepGain = null, sleepTimerId = null;
-    var sleepFreq = 432, sleepMins = 3, sleepPlaying = false;
-
-    function pickFreq(hz, el) {
-      sleepFreq = hz;
-      document.querySelectorAll('.freq-btn').forEach(function(b) { b.classList.remove('on'); });
-      el.classList.add('on');
-      if (sleepPlaying && sleepOsc) sleepOsc.frequency.setValueAtTime(hz, sleepCtx.currentTime);
-    }
-
-    function pickTimer(mins, el) {
-      if (mins > 3 && !isPro) {
-        showToast('🔒 1~8시간 수면 타이머는 Pro 전용이에요!');
-        openProModal();
-        return;
-      }
-      sleepMins = mins;
-      document.querySelectorAll('.t-pill').forEach(function(b) { b.classList.remove('on'); });
-      el.classList.add('on');
-    }
-
-    function toggleSleepAudio() {
-      var btn = document.getElementById('sleep-play-btn');
-      var st = document.getElementById('sleep-status');
-      if (sleepPlaying) {
-        if (sleepOsc) { try { sleepOsc.stop(); } catch (e) {} sleepOsc = null; }
-        if (sleepTimerId) { clearTimeout(sleepTimerId); sleepTimerId = null; }
-        sleepPlaying = false;
-        btn.textContent = '▶ 재생';
-        st.textContent = '대기 중';
-        return;
-      }
-      try {
-        var AC = window.AudioContext || window.webkitAudioContext;
-        if (!sleepCtx) sleepCtx = new AC();
-        if (sleepCtx.state === 'suspended') sleepCtx.resume();
-        sleepOsc = sleepCtx.createOscillator();
-        sleepGain = sleepCtx.createGain();
-        sleepOsc.type = 'sine';
-        sleepOsc.frequency.setValueAtTime(sleepFreq, sleepCtx.currentTime);
-        sleepGain.gain.setValueAtTime(0.06, sleepCtx.currentTime);
-        sleepOsc.connect(sleepGain);
-        sleepGain.connect(sleepCtx.destination);
-        sleepOsc.start();
-        sleepPlaying = true;
-        btn.textContent = '■ 정지';
-        st.textContent = sleepFreq + 'Hz · ' + sleepMins + '분 타이머';
-        sleepTimerId = setTimeout(function() {
-          if (sleepPlaying) toggleSleepAudio();
-          showToast('🌙 수면 주파수 타이머가 종료됐어요');
-        }, sleepMins * 60 * 1000);
-      } catch (e) {
-        showToast('오디오 재생을 시작할 수 없어요');
-      }
-    }
-
-    function buildPlan() {
-      var rawNm = (document.getElementById('plan-name').value || '').trim();
-      var nm = rawNm || '나';
-      var titleNm = rawNm ? rawNm + '님의' : '나의';
-      var g = document.getElementById('plan-goal').value;
-      var box = document.getElementById('plan-out');
-      var sets = {
-        money: [
-          '"' + nm + '에게 돈과 기회는 매일 자연스럽게 흘러든다." (아침 3회)',
-          '지출할 때마다 "이 돈은 10배가 되어 돌아온다" 속으로 말하기',
-          '안 쓰는 물건 1개 사진 찍어 당근/번장 가격 정하기',
-          '통장 잔고를 보며 불안 대신 "앞으로 채워질 공간"이라 말하기',
-          '오늘 커피·간식값 아낀 만큼 따로 떼어 소액 저축하기',
-          '"' + nm + '은(는) 적은 자본으로도 돈을 불리는 감각이 뛰어나다."',
-          '내가 잘하거나 관심 있는 수익 아이디어 3줄 메모하기',
-          '오늘 만나는 사람에게 기분 좋은 말 한마디 건네기 (인복 쌓기)',
-          '유튜브·뉴스에서 요즘 돈 도는 트렌드 1개만 찾아보기',
-          '지갑·책상 영수증 정리하며 돈의 흐름 깨끗하게 비우기',
-          '"돈을 버는 일은 ' + nm + '에게 쉽고 즐거운 게임이다."',
-          '고정 지출·구독 중 안 쓰는 것 1개 해지하거나 점검하기',
-          '오늘 감사했던 소비 1가지 떠올리며 만족감 느끼기',
-          '작은 금액이라도 오늘 1,000원 이상 스스로 벌어볼 방법 찾기',
-          '"' + nm + '의 아이디어는 실제 현금 가치로 바뀐다."',
-          '부자·성공한 사람들의 습관 영상 1편 집중해서 보기',
-          '내 목표 금액과 달성 날짜를 노트에 또렷하게 적기',
-          '남과 비교하는 SNS 10분 줄이고 내 할 일 1개 끝내기',
-          '"예상치 못한 행운의 수익이 오늘 ' + nm + '에게 찾아온다."',
-          '주변에서 잘 팔리는 아이템 시세 1개 직접 검색해 보기',
-          '오늘 들은 좋은 기회·정보를 나만의 노트에 기록하기',
-          '자기 전 "오늘도 풍요로웠다" 5번 소리 내어 말하기',
-          '"' + nm + '은(는) 기회를 보면 망설이지 않고 바로 잡는다."',
-          '이전에 미뤄뒀던 돈 관련 할 일 1개 10분 안에 처리하기',
-          '내 시간 1시간의 가치를 높일 기술·지식 1가지 찾아보기',
-          '오늘 하루 불평·짜증 0번 도전하며 좋은 기운 유지하기',
-          '"돈이 ' + nm + '을(를) 따라다니며 기분 좋게 모인다."',
-          '이번 달 들어온 돈·나간 돈 5분만 복기하며 감 잡기',
-          '다음 달에 시도할 작은 수익 프로젝트 1개 구체화하기',
-          '30일 완주 축하! "' + nm + '의 풍요는 이제부터 진짜 시작이다."'
-        ],
-        love: [
-          '"' + nm + '은(는) 사랑받고 먼저 연락받을 가치가 충분하다."',
-          '상대 반응 집착 대신 오늘 내 기분 좋은 일 1가지 하기',
-          '거울 보며 내 장점 3가지 소리 내어 말해주기',
-          '"좋은 인연은 억지 쓰지 않아도 자연스럽게 ' + nm + '에게 온다."',
-          '상대에게 부담 없는 가벼운 공감·안부 한 줄 보내보기',
-          '오늘 하루 폰 확인 횟수 줄이고 내 취미·공부에 1시간 쓰기',
-          '내 외모·스타일에서 깔끔하게 1가지 정돈해 보기',
-          '"' + nm + '과(와) 함께 있으면 누구나 편하고 즐거워진다."',
-          '연애·인간관계에서 내가 진짜 원하는 모습 3줄 적기',
-          '먼저 웃으며 인사하기 (주변 분위기부터 부드럽게 바꾸기)',
-          '"상대의 마음도 기분 좋게 ' + nm + ' 쪽으로 열리고 있다."',
-          '서운함이나 불안한 생각이 들 때 3초 멈추고 숨 고르기',
-          '친구들과 가볍게 웃고 떠들며 내 에너지 채우기',
-          '오늘 하루 스스로에게 따뜻한 칭찬 한마디 건네기',
-          '"' + nm + '은(는) 조급해하지 않아도 결국 원하는 사랑을 얻는다."',
-          '상대가 좋아할 만한 공통 관심사 1가지 가볍게 찾아보기',
-          '대화할 때 상대 말 끝까지 잘 들어주고 리액션해 주기',
-          '과거의 아쉬운 기억 하나 머릿속에서 가볍게 놓아주기',
-          '"' + nm + '의 매력은 시간이 지날수록 더 또렷하게 빛난다."',
-          '산책하며 기분 좋은 노래 듣고 설레는 감정 느끼기',
-          '상대에게 기대기보다 오늘 내 하루를 멋지게 채우기',
-          '자기 전 "나는 충분히 사랑스러운 사람이다" 3번 말하기',
-          '"지금 흐르는 시간마저 우리 사이를 좋은 방향으로 데려간다."',
-          '내 감정을 솔직하고 담백하게 표현하는 연습 1번 하기',
-          '주변 고마운 사람 1명에게 짧은 안부 톡 보내기',
-          '불안한 상상 대신 이미 잘 된 미래 장면 1분 떠올리기',
-          '"' + nm + '에게 딱 맞는 따뜻하고 설레는 연애가 찾아온다."',
-          '오늘 하루 나 자신을 가장 소중한 사람처럼 대접하기',
-          '지난 4주 동안 더 단단해진 내 마음 돌아보기',
-          '30일 완주! "' + nm + '의 진심은 가장 좋은 타이밍에 통한다."'
-        ],
-        luck: [
-          '"' + nm + '에게 필요한 운과 타이밍은 항상 정확하게 맞는다."',
-          '미뤄둔 할 일 중 5분짜리 1개 바로 끝내서 흐름 열기',
-          '오늘 운 좋았던 사소한 일 3가지 찾아서 적어보기',
-          '"중요한 순간마다 ' + nm + '에게 유리한 상황이 펼쳐진다."',
-          '책상이나 가방 속 어지러운 물건 3개만 제자리에 두기',
-          '시험·목표에 필요한 핵심 1페이지만 오늘 완벽히 보기',
-          '아침에 일어나자마자 "오늘 뭔가 잘 될 것 같다" 말하기',
-          '"' + nm + '의 노력은 헛되지 않고 2배의 결과로 돌아온다."',
-          '실수했던 부분 1가지만 체크하고 쿨하게 넘어가기',
-          '컨디션 관리 위해 물 한 컵 더 마시고 10분 일찍 눕기',
-          '"어려운 문제도 ' + nm + ' 앞에서는 의외로 쉽게 풀린다."',
-          '오늘 하루 "안 돼", "귀찮아" 대신 "한번 해보자" 써보기',
-          '목표 달성에 도움 될 만한 사람·정보 1개 찾아보기',
-          '집중 안 될 땐 15분만 타이머 맞춰서 딱 시작해 보기',
-          '"행운의 기운이 ' + nm + '의 하루를 든든하게 받쳐준다."',
-          '주변에 기분 좋은 말 한마디 건네고 긍정 에너지 나누기',
-          '내 강점이 가장 잘 발휘됐던 순간 떠올리며 자신감 채우기',
-          '중요한 일정 전날 미리 준비물·동선 체크해 두기',
-          '"' + nm + '은(는) 찍어도 맞고, 준비한 건 더 완벽히 맞는다."',
-          '스마트폰 알림 잠시 끄고 30분 몰입 타임 갖기',
-          '오늘 끝낸 작은 성취 1가지에 스스로 박수쳐 주기',
-          '자기 전 내일 가장 중요할 1가지 머릿속에 정리하기',
-          '"합격과 좋은 소식이 ' + nm + '의 이름 앞으로 오고 있다."',
-          '긴장될 땐 4초 숨 마시고 6초 내쉬며 템포 되찾기',
-          '남의 속도 신경 쓰지 않고 내 페이스로 오늘 분량 끝내기',
-          '평소 가보고 싶던 길이나 카페에서 기분 전환 10분 하기',
-          '"' + nm + '이(가) 고른 선택은 결국 가장 좋은 길로 이어진다."',
-          '지금까지 버텨온 나 자신에게 "잘하고 있다" 말해주기',
-          '마지막 스퍼트: 목표 이룬 날 내 표정 생생히 상상하기',
-          '30일 완주! "' + nm + '의 운과 실력은 이미 준비 완료다."'
-        ],
-        calm: [
-          '"' + nm + '의 오늘은 안전하고 모든 일은 결국 잘 풀린다."',
-          '4초 들이마시고 6초 내쉬며 어깨 힘 빼기 5회',
-          '스마트폰 끄고 10분 산책 또는 가벼운 스트레칭하기',
-          '"불안한 생각은 지나가는 구름일 뿐, ' + nm + '을(를) 해치지 못한다."',
-          '지금 당장 걱정할 필요 없는 일 1가지 머릿속에서 지우기',
-          '따뜻한 물이나 차 한 잔 천천히 마시며 온도 느끼기',
-          '남의 시선 대신 "지금 내가 편한가?" 먼저 물어보기',
-          '"' + nm + '은(는) 완벽하지 않아도 충분히 괜찮은 사람이다."',
-          '머리 복잡한 생각들 종이에 딱 3줄만 적어 내려놓기',
-          '좋아하는 주파수나 잔잔한 음악 들으며 15분 눈 감기',
-          '"내일 일은 내일의 ' + nm + '이(가) 충분히 잘 해결한다."',
-          '오늘 하루 스스로를 몰아붙이는 말 1번도 하지 않기',
-          '방 안 환기 5분 시키며 답답한 공기 바꿔주기',
-          '작은 실수에 "그럴 수 있지" 하고 가볍게 넘기기',
-          '"' + nm + '의 마음은 매일 조금씩 더 단단하고 고요해진다."',
-          '몸이 뻐근한 곳 1분만 주무르며 긴장 풀어주기',
-          '비교가 올라올 땐 SNS 끄고 내가 좋아하는 영상 1개 보기',
-          '오늘 감사했던 아주 작은 순간 1개 떠올리기',
-          '"세상이 시끄러워도 ' + nm + '의 안쪽은 흔들리지 않는다."',
-          '잠들기 30분 전엔 화면 밝기 낮추고 자극적인 뉴스 피하기',
-          '내 속도에 맞춰 천천히 걸으며 발바닥 감각 느끼기',
-          '거울 보고 "오늘도 고생 많았어" 진심으로 말해주기',
-          '"모든 긴장이 풀리고 ' + nm + '에게 깊은 평화가 찾아온다."',
-          '싫은 건 거절하고 내 마음 지키는 작은 연습 1번 하기',
-          '오늘 하루 중 가장 편안했던 10분을 기억해 두기',
-          '미래 걱정 1분 줄이고 지금 눈앞의 작은 일 1개 하기',
-          '"' + nm + '은(는) 언제든 다시 시작하고 회복할 힘이 있다."',
-          '좋아하는 향기나 포근한 이불 속에서 5분 푹 쉬기',
-          '한 달 전보다 훨씬 편안해진 내 호흡 느껴보기',
-          '30일 완주! "' + nm + '의 마음은 이제 스스로 지킬 줄 안다."'
-        ]
-      };
-      var list = sets[g];
-      var d = new Date();
-      var todayStr = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-      var startKey = 'mantra_plan_start_' + g;
-      var startStr = null;
-      try {
-        startStr = localStorage.getItem(startKey);
-        if (!startStr) { startStr = todayStr; localStorage.setItem(startKey, startStr); }
-      } catch (e) { startStr = todayStr; }
-      var diffDays = Math.max(1, Math.floor((new Date(todayStr) - new Date(startStr)) / 86400000) + 1);
-      var unlocked = isPro ? Math.min(30, diffDays) : Math.min(3, diffDays);
-
-      var html = '<strong>✨ ' + titleNm + ' 맞춤 30일 플랜 (' + unlocked + '/30일차 열림)</strong>';
-      for (var i = 0; i < unlocked; i++) {
-        html += '<div class="plan-day"><b>Day ' + (i + 1) + '</b>' + list[i] + '</div>';
-      }
-      if (unlocked < 30) {
-        if (!isPro && diffDays >= 3) {
-          html += '<div class="plan-lock" onclick="openProModal()">🔒 Day 4~30은 Pro에서 매일 1일씩 열려요 (월 4,900원)</div>';
-        } else {
-          html += '<div class="plan-lock" style="cursor:default;">⏳ Day ' + (unlocked + 1) + '은 내일 자정에 열려요! 내일 다시 와주세요 ✨</div>';
-        }
-      }
-      box.innerHTML = html;
-      box.classList.add('show');
-    }
-
-    function openAuthModal() { document.getElementById('auth-modal').classList.add('open'); }
-    function closeAuthModal() { document.getElementById('auth-modal').classList.remove('open'); }
     function openProModal() { document.getElementById('pro-modal').classList.add('open'); }
     function closeProModal() { document.getElementById('pro-modal').classList.remove('open'); }
     function copyAcct() {
@@ -1008,32 +843,102 @@
     }
     function submitPro() {
       var name = document.getElementById('pro-depositor').value.trim();
-      if (!name) return showToast('입금자명이나 이메일을 입력해 주세요!');
+      if (!name) return showToast('입금자명이나 닉네임을 입력해 주세요!');
       try { localStorage.setItem('mantra_pro_req', JSON.stringify({ name: name, at: new Date().toISOString() })); } catch (e) {}
       closeProModal();
-      showToast('✅ 확인 요청 완료! 입금 확인 후 Pro로 전환해 드려요');
+      showToast('✅ 확인 요청 완료! 입금 확인 후 코드를 보내드려요');
+    }
+    function unlockProWithCode() {
+      var code = (document.getElementById('pro-code').value || '').trim().toUpperCase();
+      if (code === 'MANTRA4900' || code === 'PRO2026') {
+        isPro = true;
+        try { localStorage.setItem('mantra_pro_active', '1'); } catch (e) {}
+        refreshProUI(); closeProModal();
+        showToast('👑 Mantra Pro가 활성화됐어요!');
+      } else showToast('승인 코드가 맞지 않아요');
     }
 
+    var sleepCtx = null, sleepOsc = null, sleepGain = null, sleepTimerId = null;
+    var sleepFreq = 432, sleepMins = 3, sleepPlaying = false;
+    function pickFreq(hz, el) {
+      sleepFreq = hz;
+      document.querySelectorAll('.freq-btn').forEach(function(b) { b.classList.remove('on'); });
+      el.classList.add('on');
+      if (sleepPlaying && sleepOsc) sleepOsc.frequency.setValueAtTime(hz, sleepCtx.currentTime);
+    }
+    function pickTimer(mins, el) {
+      if (mins > 3 && !isPro) { showToast('🔒 1~8시간 수면 타이머는 Pro 전용이에요!'); return openProModal(); }
+      sleepMins = mins;
+      document.querySelectorAll('.t-pill').forEach(function(b) { b.classList.remove('on'); });
+      el.classList.add('on');
+    }
+    function toggleSleepAudio() {
+      var btn = document.getElementById('sleep-play-btn'), st = document.getElementById('sleep-status');
+      if (sleepPlaying) {
+        if (sleepOsc) { try { sleepOsc.stop(); } catch (e) {} sleepOsc = null; }
+        if (sleepTimerId) { clearTimeout(sleepTimerId); sleepTimerId = null; }
+        sleepPlaying = false; btn.textContent = '▶ 재생'; st.textContent = '대기 중'; return;
+      }
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!sleepCtx) sleepCtx = new AC();
+        if (sleepCtx.state === 'suspended') sleepCtx.resume();
+        sleepOsc = sleepCtx.createOscillator(); sleepGain = sleepCtx.createGain();
+        sleepOsc.type = 'sine'; sleepOsc.frequency.setValueAtTime(sleepFreq, sleepCtx.currentTime);
+        sleepGain.gain.setValueAtTime(0.06, sleepCtx.currentTime);
+        sleepOsc.connect(sleepGain); sleepGain.connect(sleepCtx.destination);
+        sleepOsc.start(); sleepPlaying = true; btn.textContent = '■ 정지'; st.textContent = sleepFreq + 'Hz · ' + sleepMins + '분 타이머';
+        sleepTimerId = setTimeout(function() { if (sleepPlaying) toggleSleepAudio(); showToast('🌙 수면 주파수 타이머 종료'); }, sleepMins * 60 * 1000);
+      } catch (e) { showToast('오디오 재생을 시작할 수 없어요'); }
+    }
+
+    function buildPlan() {
+      var rawNm = (document.getElementById('plan-name').value || '').trim();
+      var nm = rawNm || '나', titleNm = rawNm ? rawNm + '님의' : '나의';
+      var g = document.getElementById('plan-goal').value, box = document.getElementById('plan-out');
+      var sets = {
+        money: ['"' + nm + '에게 돈과 기회는 자연스럽게 흘러든다." (아침 3회)', '지출할 때마다 "이 돈은 10배로 돌아온다" 말하기', '안 쓰는 물건 1개 사진 찍어 당근/번장 가격 정하기', '통장 잔고를 "앞으로 채워질 공간"이라 말하기', '커피값 아낀 만큼 따로 소액 저축하기', '"' + nm + '은(는) 적은 돈도 불리는 감각이 뛰어나다."', '관심 있는 수익 아이디어 3줄 메모하기', '만나는 사람에게 기분 좋은 말 건네기', '요즘 돈 도는 트렌드 1개 찾아보기', '영수증 정리하며 지갑 비우기', '"돈 버는 일은 쉽고 즐거운 게임이다."', '안 쓰는 구독 1개 점검하기', '감사했던 소비 1가지 떠올리기', '오늘 1,000원 이상 벌어볼 방법 찾기', '"아이디어는 실제 현금 가치로 바뀐다."', '성공한 사람 습관 영상 1편 보기', '목표 금액과 날짜 노트에 적기', 'SNS 10분 줄이고 내 할 일 1개 끝내기', '"예상치 못한 수익이 오늘 찾아온다."', '잘 팔리는 아이템 시세 1개 검색하기', '오늘 들은 기회 노트에 기록하기', '자기 전 "오늘도 풍요로웠다" 5번 말하기', '"기회를 보면 망설이지 않고 잡는다."', '미뤄둔 돈 관련 할 일 1개 끝내기', '내 시간 가치를 높일 기술 1개 찾기', '하루 불평 0번 도전하기', '"돈이 기분 좋게 내 쪽으로 모인다."', '이번 달 입출금 5분 복기하기', '다음 달 작은 수익 프로젝트 정하기', '30일 완주! "' + nm + '의 풍요는 이제 시작이다."'],
+        love: ['"' + nm + '은(는) 사랑받고 연락받을 가치가 충분하다."', '상대 반응 대신 내 기분 좋은 일 1개 하기', '거울 보며 내 장점 3가지 말해주기', '"좋은 인연은 억지 없이 자연스럽게 온다."', '부담 없는 안부 한 줄 보내보기', '폰 확인 줄이고 내 일에 1시간 쓰기', '내 스타일에서 깔끔하게 1가지 정돈하기', '"함께 있으면 누구나 편하고 즐거워진다."', '원하는 연애 모습 3줄 적기', '먼저 웃으며 인사하기', '"상대 마음도 기분 좋게 열리고 있다."', '불안할 때 3초 멈추고 숨 고르기', '친구들과 웃으며 내 에너지 채우기', '스스로에게 따뜻한 칭찬 한마디', '"조급하지 않아도 결국 원하는 사랑을 얻는다."', '공통 관심사 1가지 찾아보기', '대화할 때 끝까지 잘 들어주기', '과거 아쉬운 기억 가볍게 놓아주기', '"내 매력은 날마다 더 또렷해진다."', '산책하며 기분 좋은 노래 듣기', '내 하루를 멋지게 채우기', '자기 전 "나는 사랑스러운 사람" 3번 말하기', '"흐르는 시간도 우리 편이다."', '내 감정 솔직하게 표현해 보기', '고마운 사람 1명에게 안부 톡 보내기', '이미 잘 된 미래 장면 1분 떠올리기', '"따뜻하고 설레는 연애가 찾아온다."', '나 자신을 가장 소중히 대접하기', '단단해진 내 마음 돌아보기', '30일 완주! "' + nm + '의 진심은 통한다."'],
+        luck: ['"' + nm + '에게 필요한 운과 타이밍은 정확히 맞는다."', '5분짜리 미룬 일 1개 바로 끝내기', '오늘 운 좋았던 작은 일 3가지 적기', '"중요한 순간마다 유리한 상황이 펼쳐진다."', '책상 위 물건 3개만 정리하기', '핵심 1페이지만 오늘 완벽히 보기', '아침에 "오늘 뭔가 잘 될 것 같다" 말하기', '"노력은 2배의 결과로 돌아온다."', '실수 1개만 체크하고 쿨하게 넘어가기', '물 한 컵 더 마시고 10분 일찍 눕기', '"어려운 문제도 의외로 쉽게 풀린다."', '"귀찮아" 대신 "한번 해보자" 써보기', '도움 될 사람·정보 1개 찾아보기', '15분 타이머 맞춰 딱 시작해 보기', '"행운의 기운이 오늘 하루를 받쳐준다."', '주변에 긍정 에너지 한마디 나누기', '내 강점이 빛났던 순간 떠올리기', '내일 일정 준비물 미리 체크하기', '"찍어도 맞고 준비한 건 더 잘 맞는다."', '알림 끄고 30분 몰입 타임 갖기', '오늘 끝낸 작은 성취에 박수치기', '자기 전 내일 가장 중요한 1개 정리하기', '"합격과 좋은 소식이 내 앞으로 오고 있다."', '4초 마시고 6초 내쉬며 템포 찾기', '내 페이스로 오늘 분량 끝내기', '기분 전환 산책 10분 하기', '"내 선택은 결국 가장 좋은 길로 이어진다."', '버텨온 나에게 "잘하고 있다" 말해주기', '목표 이룬 날 내 표정 상상하기', '30일 완주! "' + nm + '의 운과 실력은 준비 완료다."'],
+        calm: ['"' + nm + '의 오늘은 안전하고 결국 다 잘 풀린다."', '4초 마시고 6초 내쉬며 어깨 힘 빼기 5회', '폰 끄고 10분 산책 또는 스트레칭', '"불안한 생각은 지나가는 구름일 뿐이다."', '당장 걱정 불필요한 일 1개 지우기', '따뜻한 물 천천히 마시기', '"지금 내가 편한가?" 먼저 물어보기', '"완벽하지 않아도 충분히 괜찮다."', '복잡한 생각 종이에 3줄 적어놓기', '좋아하는 주파수 들으며 15분 눈 감기', '"내일 일은 내일의 내가 해결한다."', '나를 몰아붙이는 말 0번 도전', '방 안 환기 5분 시키기', '작은 실수에 "그럴 수 있지" 넘기기', '"내 마음은 매일 더 단단하고 고요해진다."', '뻐근한 어깨 1분 주무르기', '비교 올라올 땐 SNS 끄고 쉬기', '오늘 감사했던 작은 순간 1개 떠올리기', '"세상이 시끄러워도 내 안쪽은 안 흔들린다."', '자기 30분 전 화면 밝기 낮추기', '발바닥 감각 느끼며 천천히 걷기', '거울 보고 "오늘 고생 많았어" 말하기', '"긴장이 풀리고 깊은 평화가 찾아온다."', '싫은 건 거절하는 작은 연습 1번', '오늘 가장 편안했던 10분 기억하기', '걱정 1분 줄이고 눈앞의 1개 하기', '"나는 언제든 다시 회복할 힘이 있다."', '포근한 이불 속에서 5분 푹 쉬기', '편안해진 내 호흡 느껴보기', '30일 완주! "' + nm + '의 마음은 이제 내가 지킨다."']
+      };
+      var list = sets[g];
+      var d = new Date();
+      var todayStr = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      var startKey = 'mantra_plan_start_' + g, startStr = null;
+      try {
+        startStr = localStorage.getItem(startKey);
+        if (!startStr) { startStr = todayStr; localStorage.setItem(startKey, startStr); }
+      } catch (e) { startStr = todayStr; }
+      var diffDays = Math.max(1, Math.floor((new Date(todayStr) - new Date(startStr)) / 86400000) + 1);
+      var unlocked = isPro ? Math.min(30, diffDays) : Math.min(3, diffDays);
+      var html = '<strong>✨ ' + titleNm + ' 맞춤 30일 플랜 (' + unlocked + '/30일차 열림)</strong>';
+      for (var i = 0; i < unlocked; i++) html += '<div class="plan-day"><b>Day ' + (i + 1) + '</b>' + list[i] + '</div>';
+      if (unlocked < 30) {
+        if (!isPro && diffDays >= 3) html += '<div class="plan-lock" onclick="openProModal()">🔒 Day 4~30은 Pro에서 매일 1일씩 열려요 (월 4,900원)</div>';
+        else html += '<div class="plan-lock" style="cursor:default;">⏳ Day ' + (unlocked + 1) + '은 내일 자정에 열려요!</div>';
+      }
+      box.innerHTML = html; box.classList.add('show');
+    }
+
+    /* Supabase 1초 닉네임 가입 */
+    var SUPABASE_URL = 'https://znqyzdsyzdvwwakjurmm.supabase.co';
+    var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpucXl6ZHN5emR2d3dha2p1cm1tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NzUwMDAsImV4cCI6MjExMTQ1MTAwMH0.of-uCvbng13hUD9xeJkRZNFK6xC8zHuEkWAzOZw1FhY';
+    var sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+    function openAuthModal() { document.getElementById('auth-modal').classList.add('open'); }
+    function closeAuthModal() { document.getElementById('auth-modal').classList.remove('open'); }
     function updateAuthUI(nickOrUser) {
       var topBtn = document.getElementById('auth-top-btn');
-      var bTxt = document.getElementById('login-banner-txt');
-      var bBtns = document.getElementById('login-banner-btns');
-      var nick = typeof nickOrUser === 'string'
-        ? nickOrUser
-        : (nickOrUser && ((nickOrUser.user_metadata && nickOrUser.user_metadata.nickname) || nickOrUser.email));
+      var mini = document.getElementById('auth-mini-status');
+      var nick = typeof nickOrUser === 'string' ? nickOrUser : (nickOrUser && ((nickOrUser.user_metadata && nickOrUser.user_metadata.nickname) || nickOrUser.email));
       if (nick) {
-        topBtn.textContent = '로그아웃';
-        topBtn.onclick = doSignOut;
-        bTxt.innerHTML = '👋 ' + nick + '님<small>가입 완료 · 내 루틴이 저장되고 있어요</small>';
-        bBtns.innerHTML = '<button class="btn-google" onclick="doSignOut()">로그아웃</button>';
+        topBtn.textContent = '로그아웃'; topBtn.onclick = doSignOut;
+        if (mini) { mini.textContent = '👋 ' + nick + '님'; mini.onclick = null; }
       } else {
-        topBtn.textContent = '로그인';
-        topBtn.onclick = openAuthModal;
-        bTxt.innerHTML = '내 기록·음성·비전보드 저장하기<small>닉네임만 입력하면 1초 만에 시작돼요</small>';
-        bBtns.innerHTML = '<button class="btn-google" onclick="openAuthModal()">1초 가입 · 시작</button>';
+        topBtn.textContent = '로그인'; topBtn.onclick = openAuthModal;
+        if (mini) { mini.textContent = '1초 닉네임 시작 →'; mini.onclick = openAuthModal; }
       }
     }
-
     async function doNickJoin() {
       var nick = document.getElementById('auth-nick').value.trim();
       if (nick.length < 2) return showToast('닉네임을 2글자 이상 입력해 주세요!');
@@ -1041,171 +946,48 @@
       if (sb) {
         var slug = nick.toLowerCase().replace(/[^a-z0-9]/g, '') || 'user';
         var rand = Math.random().toString(36).slice(2, 7);
-        var email = slug + '.' + rand + '@mantra-app.com';
-        var pw = 'Mantra!' + rand + '99';
-        try {
-          await sb.auth.signUp({ email: email, password: pw, options: { data: { nickname: nick } } });
-        } catch (e) {}
+        try { await sb.auth.signUp({ email: slug + '.' + rand + '@mantra-app.com', password: 'Mantra!' + rand + '99', options: { data: { nickname: nick } } }); } catch (e) {}
       }
-      closeAuthModal();
-      updateAuthUI(nick);
+      closeAuthModal(); updateAuthUI(nick);
       showToast('🎉 ' + nick + '님 환영해요! 1초 가입 완료!');
     }
-
     async function doSignOut() {
       try { localStorage.removeItem('mantra_nick'); } catch (e) {}
       if (sb) { try { await sb.auth.signOut(); } catch (e) {} }
-      updateAuthUI(null);
-      showToast('로그아웃됐어요');
+      updateAuthUI(null); showToast('로그아웃됐어요');
     }
-
     (function initAuth() {
       var savedNick = null;
       try { savedNick = localStorage.getItem('mantra_nick'); } catch (e) {}
       if (savedNick) updateAuthUI(savedNick);
-      else if (sb) {
-        sb.auth.getSession().then(function(r) {
-          if (r.data && r.data.session) updateAuthUI(r.data.session.user);
-        });
-      }
     })();
 
-    var visionSlots = [
-      { ico: '🏙️', text: '2027 내 작업실', img: '', fit: 'cover' },
-      { ico: '💳', text: '월 500 달성', img: '', fit: 'cover' },
-      { ico: '✈️', text: '도쿄 자유여행', img: '', fit: 'cover' }
-    ];
-    var activeVisionIdx = 0;
-    var pendingVisionImg = null;
-    var pendingVisionFit = 'cover';
-
-    function loadVision() {
-      try {
-        var saved = JSON.parse(localStorage.getItem('mantra_vision') || 'null');
-        if (saved && Array.isArray(saved) && saved.length === 3) visionSlots = saved;
-      } catch (e) {}
-      renderVision();
-    }
-
-    function renderVision() {
-      visionSlots.forEach(function(s, i) {
-        var card = document.getElementById('v-card-' + i);
-        var txt = document.getElementById('v-txt-' + i);
-        var ico = document.getElementById('v-ico-' + i);
-        if (!card) return;
-        txt.textContent = s.text;
-        ico.textContent = s.ico;
-        if (s.img) {
-          card.style.backgroundImage = 'linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.65)), url(' + s.img + ')';
-          card.style.backgroundSize = s.fit === 'contain' ? 'contain' : 'cover';
-          card.style.justifyContent = 'flex-end';
-          ico.style.display = 'none';
-        } else {
-          card.style.backgroundImage = '';
-          card.style.justifyContent = 'space-between';
-          ico.style.display = '';
-        }
-      });
-    }
-
-    function openVisionModal(idx) {
-      activeVisionIdx = idx;
-      pendingVisionImg = visionSlots[idx].img || '';
-      pendingVisionFit = visionSlots[idx].fit || 'cover';
-      document.getElementById('vision-modal-title').textContent = '🖼️ 목표 ' + (idx + 1) + ' 바꾸기';
-      document.getElementById('vision-txt-inp').value = visionSlots[idx].text;
-      var fb = document.getElementById('vision-fit-btn');
-      if (fb) fb.textContent = pendingVisionFit === 'contain' ? '🖼️ 사진 비율: 전체 보기' : '🖼️ 사진 비율: 꽉 채우기';
-      document.getElementById('vision-modal').classList.add('open');
-    }
-    function toggleVisionFit() {
-      pendingVisionFit = pendingVisionFit === 'contain' ? 'cover' : 'contain';
-      var fb = document.getElementById('vision-fit-btn');
-      if (fb) fb.textContent = pendingVisionFit === 'contain' ? '🖼️ 사진 비율: 전체 보기' : '🖼️ 사진 비율: 꽉 채우기';
-    }
-    function closeVisionModal() { document.getElementById('vision-modal').classList.remove('open'); }
-
-    function onVisionFile(e) {
-      var file = e.target.files && e.target.files[0];
-      if (!file) return;
-      var reader = new FileReader();
-      reader.onload = function(ev) {
-        var img = new Image();
-        img.onload = function() {
-          var maxW = 540;
-          var scale = Math.min(1, maxW / img.width);
-          var c = document.createElement('canvas');
-          c.width = Math.round(img.width * scale);
-          c.height = Math.round(img.height * scale);
-          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-          pendingVisionImg = c.toDataURL('image/jpeg', 0.78);
-          showToast('📷 사진 선택 완료! 저장하기를 눌러주세요');
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function saveVisionSlot() {
-      var val = document.getElementById('vision-txt-inp').value.trim();
-      if (val) visionSlots[activeVisionIdx].text = val;
-      if (pendingVisionImg !== null) visionSlots[activeVisionIdx].img = pendingVisionImg;
-      visionSlots[activeVisionIdx].fit = pendingVisionFit;
-      try { localStorage.setItem('mantra_vision', JSON.stringify(visionSlots)); } catch (e) {}
-      renderVision();
-      closeVisionModal();
-      showToast('✨ 비전보드 목표가 저장됐어요!');
-    }
-
-    function toggleTheme() {
-      var isDark = document.body.classList.toggle('dark');
-      document.getElementById('theme-pill').textContent = isDark ? '☀️' : '🌙';
-      try { localStorage.setItem('mantra_theme', isDark ? 'dark' : 'light'); } catch (e) {}
-    }
-    (function initTheme() {
-      try {
-        if (localStorage.getItem('mantra_theme') === 'dark') {
-          document.body.classList.add('dark');
-          document.getElementById('theme-pill').textContent = '☀️';
-        }
-      } catch (e) {}
-    })();
-
+    /* 스포트라이트 튜토리얼 */
     var tutStep = 0;
     var tutData = [
-      { id: 'sec-voice', tag: 'STEP 1 / 3', title: '🎙️ 내 목소리로 루틴 시작', desc: '강조된 카드에서 ● 녹음 버튼을 눌러 내 확언을 녹음해 보세요!' },
-      { id: 'sec-vision', tag: 'STEP 2 / 3', title: '🖼️ 나만의 비전보드 꾸미기', desc: '강조된 목표 카드를 누르면 원하는 문구와 내 사진으로 바꿀 수 있어요.' },
-      { id: 'sec-feed', tag: 'STEP 3 / 3', title: '📝 내 확언 기록장 남기기', desc: '여기에 오늘의 확언 한 줄을 남기면 오늘 루틴이 자동으로 완료돼요!' }
+      { id: 'cta-goal-btn', tag: 'STEP 1 / 2', title: '⚡ 목표를 5초 행동으로 바꾸기', desc: '상상만 하지 말고 이 버튼을 눌러 "언제 → 그러면" 5초 실행 규칙을 만들어 보세요!' },
+      { id: 'main-tabbar', tag: 'STEP 2 / 2', title: '🎧 비전·사운드·기록은 아래 탭에', desc: '3:4 비전보드, 무광고 수면 주파수, 내 확언 기록장은 하단 탭에서 깔끔하게 쓸 수 있어요.' }
     ];
-    function clearSpot() {
-      document.querySelectorAll('.spot-focus').forEach(function(el) { el.classList.remove('spot-focus'); });
-    }
+    function clearSpot() { document.querySelectorAll('.spot-focus').forEach(function(el) { el.classList.remove('spot-focus'); }); }
     function renderTut() {
       clearSpot();
-      var d = tutData[tutStep];
-      var target = document.getElementById(d.id);
-      if (target) {
-        target.classList.add('spot-focus');
-        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
+      var d = tutData[tutStep], target = document.getElementById(d.id);
+      if (target) target.classList.add('spot-focus');
       document.getElementById('tut-step-tag').textContent = d.tag;
       document.getElementById('tut-title').textContent = d.title;
       document.getElementById('tut-desc').textContent = d.desc;
-      document.getElementById('tut-next-btn').textContent = tutStep === 2 ? 'Mantra 시작하기 ✨' : '다음 →';
+      document.getElementById('tut-next-btn').textContent = tutStep === 1 ? 'Mantra 시작하기 ✨' : '다음 →';
     }
-    function nextTut() {
-      if (tutStep < 2) { tutStep++; renderTut(); }
-      else finishTut();
-    }
+    function nextTut() { if (tutStep < 1) { tutStep++; renderTut(); } else finishTut(); }
     function finishTut() {
       clearSpot();
       document.getElementById('spot-overlay').classList.remove('open');
       document.getElementById('spot-tip').classList.remove('open');
-      try { localStorage.setItem('mantra_seen_tut', '1'); } catch (e) {}
+      try { localStorage.setItem('mantra_seen_tut_v3', '1'); } catch (e) {}
     }
     (function initTut() {
       try {
-        if (localStorage.getItem('mantra_seen_tut') !== '1') {
+        if (localStorage.getItem('mantra_seen_tut_v3') !== '1') {
           document.getElementById('spot-overlay').classList.add('open');
           document.getElementById('spot-tip').classList.add('open');
           renderTut();
@@ -1218,9 +1000,6 @@
       var tip = document.getElementById('pwa-tip');
       if (tip && !isStandalone) tip.style.display = 'block';
     })();
-
-    loadVision();
-    loadState();
   </script>
 </body>
 </html>
