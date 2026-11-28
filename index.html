@@ -115,6 +115,8 @@
     .media-kicker { font-size: 10px; font-weight: 700; color: var(--gold); }
     .media-title { font-size: 12.5px; font-weight: 700; }
     .media-time { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .yt-embed-wrap { position: relative; width: 100%; padding-bottom: 56.25%; margin-top: 9px; border-radius: 12px; overflow: hidden; background: #141312; }
+    .yt-embed-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
     .media-prog { height: 4px; background: #efece6; border-radius: 99px; margin-top: 8px; overflow: hidden; }
     .media-fill { height: 100%; width: 0%; background: var(--gold); transition: width 0.3s; }
     .yt-chips { display: flex; gap: 6px; margin-top: 9px; }
@@ -235,16 +237,19 @@
     <div class="media-head" onclick="toggleMediaPlay()">
       <div class="play-btn" id="media-play-btn">▶</div>
       <div class="media-info">
-        <div class="media-kicker">SITE PLAYER · 누르면 재생 &amp; 자동 체크</div>
-        <div class="media-title" id="yt-title">아침 10분 부자 마인드셋 확언</div>
+        <div class="media-kicker">SITE PLAYER · 실제 유튜브 바로 재생</div>
+        <div class="media-title" id="yt-title">진쏠미 · 끌어당김 핵심 영상</div>
       </div>
-      <div class="media-time" id="yt-time">대기</div>
+      <div class="media-time" id="yt-time">시청 체크</div>
+    </div>
+    <div class="yt-embed-wrap">
+      <iframe id="yt-frame" src="https://www.youtube.com/embed/GYp7lKEgCHU?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
     <div class="media-prog"><div class="media-fill" id="media-fill"></div></div>
     <div class="yt-chips">
-      <div class="yt-c on" onclick="setVideo('아침 10분 부자 마인드셋 확언', this)">☀️ 아침 10분</div>
-      <div class="yt-c" onclick="setVideo('잠재의식 짝사랑·연애 수면 확언', this)">💘 연애 32분</div>
-      <div class="yt-c" onclick="setVideo('불안 비우고 행운 부르는 5분 정리', this)">🍀 행운 5분</div>
+      <div class="yt-c on" onclick="setVideo('진쏠미 · 끌어당김 핵심 영상', 'GYp7lKEgCHU', this)">☀️ 진쏠미</div>
+      <div class="yt-c" onclick="setVideo('부의 확언 10가지 · 매일 듣기', 'UER9BLC0h3I', this)">💸 부의 확언</div>
+      <div class="yt-c" onclick="setVideo('돈과 풍요가 다가오는 부자 확언', 'VXYWctdRGGE', this)">🔥 풍요 확언</div>
     </div>
   </div>
 
@@ -326,29 +331,29 @@
     };
     var videosByMood = {
       money: [
-        { chip: "☀️ 부자 마인드", title: "아침 10분 부자 마인드셋 확언" },
-        { chip: "💸 재물 끌어당김", title: "생각지도 못한 돈이 들어오는 확언 15분" },
-        { chip: "🔥 실행력 루틴", title: "미루지 않고 바로 돈 버는 실행력 5분" }
+        { chip: "☀️ 진쏠미", title: "진쏠미 · 끌어당김 핵심 영상", vid: "GYp7lKEgCHU" },
+        { chip: "💸 부의 확언", title: "부의 확언 10가지 · 매일 듣기", vid: "UER9BLC0h3I" },
+        { chip: "🔥 풍요 확언", title: "돈과 풍요가 다가오는 부자 확언", vid: "VXYWctdRGGE" }
       ],
       love: [
-        { chip: "💘 짝사랑 연락", title: "그 사람한테 먼저 연락 오게 하는 연애 확언" },
-        { chip: "💖 매력 상승", title: "가만히 있어도 호감 얻는 자존감·매력 확언" },
-        { chip: "🌙 연애 수면", title: "잠들기 전 듣는 달달한 짝사랑 수면 확언" }
+        { chip: "💘 끌어당김 비밀", title: "진쏠미 · 끌어당김의 법칙의 비밀", vid: "m_HwrrfGtXU" },
+        { chip: "💖 사랑·행복", title: "돈, 사랑, 성공, 행복을 끌어당기는 확언", vid: "R-PMV4eVkYM" },
+        { chip: "✨ 작동 원리", title: "극소수만 깨달은 끌어당김 작동 원리", vid: "WLdKkxakggc" }
       ],
       luck: [
-        { chip: "🍀 운빨 폭발", title: "오늘 하루 엄청난 행운이 따르는 10분 확언" },
-        { chip: "✨ 좋은 징조", title: "안 풀리던 일이 술술 풀리는 주파수 명상" },
-        { chip: "🎉 뜻밖의 기회", title: "기분 좋은 소식을 부르는 5분 행운 루틴" }
+        { chip: "🍀 끌어당김 핵심", title: "진쏠미 · 끌어당김 핵심 영상", vid: "GYp7lKEgCHU" },
+        { chip: "✨ 작동 원리", title: "극소수만 깨달은 끌어당김 작동 원리", vid: "WLdKkxakggc" },
+        { chip: "🎉 돈·사랑·행운", title: "돈, 사랑, 성공, 행복을 끌어당기는 확언", vid: "R-PMV4eVkYM" }
       ],
       anxious: [
-        { chip: "😰 불안 비우기", title: "머릿속 잡생각 싹 비우는 5분 호흡·확언" },
-        { chip: "🌿 마음 진정", title: "조급할 때 바로 차분해지는 안정 확언" },
-        { chip: "🛡️ 멘탈 보호", title: "남 시선 신경 끄고 내 중심 잡기 10분" }
+        { chip: "😰 원리 정리", title: "극소수만 깨달은 끌어당김 작동 원리", vid: "WLdKkxakggc" },
+        { chip: "🌿 진쏠미 비밀", title: "진쏠미 · 끌어당김의 법칙의 비밀", vid: "m_HwrrfGtXU" },
+        { chip: "🛡️ 마음 정돈", title: "돈, 사랑, 성공, 행복을 끌어당기는 확언", vid: "R-PMV4eVkYM" }
       ],
       sleep: [
-        { chip: "🌙 꿀잠 수면", title: "틀어놓고 바로 잠드는 30분 수면 확언" },
-        { chip: "✨ 잠재의식", title: "자는 동안 소원 각인시키는 밤 확언 ASMR" },
-        { chip: "☁️ 하루 마무리", title: "오늘 걱정 내려놓고 편히 자는 10분" }
+        { chip: "🌙 수면 풍요", title: "돈과 풍요가 다가오는 부자 확언", vid: "VXYWctdRGGE" },
+        { chip: "✨ 밤 확언", title: "부의 확언 10가지 · 매일 듣기", vid: "UER9BLC0h3I" },
+        { chip: "☁️ 진쏠미", title: "진쏠미 · 끌어당김의 법칙의 비밀", vid: "m_HwrrfGtXU" }
       ]
     };
     function setMood(key, el) {
@@ -360,12 +365,12 @@
       vids.forEach(function(v, i) {
         if (chips[i]) {
           chips[i].textContent = v.chip;
-          chips[i].setAttribute('onclick', "setVideo('" + v.title.replace(/'/g, "\\'") + "', this)");
+          chips[i].setAttribute('onclick', "setVideo('" + v.title.replace(/'/g, "\\'") + "', '" + v.vid + "', this)");
           if (i === 0) chips[i].classList.add('on');
           else chips[i].classList.remove('on');
         }
       });
-      setVideo(vids[0].title, chips[0]);
+      setVideo(vids[0].title, vids[0].vid, chips[0]);
     }
 
     /* 내 목소리 녹음 (실제 마이크 지원 + 미지원 시 시뮬레이션 fallback) */
@@ -446,13 +451,15 @@
         btn.textContent = '▶';
       }
     }
-    function setVideo(title, el) {
+    function setVideo(title, vid, el) {
       document.querySelectorAll('.yt-c').forEach(function(c) { c.classList.remove('on'); });
       el.classList.add('on');
       document.getElementById('yt-title').textContent = title;
+      var frame = document.getElementById('yt-frame');
+      if (frame && vid) frame.src = 'https://www.youtube.com/embed/' + vid + '?rel=0';
       mediaPct = 0;
       document.getElementById('media-fill').style.width = '0%';
-      document.getElementById('yt-time').textContent = '대기';
+      document.getElementById('yt-time').textContent = '시청 체크';
       document.getElementById('media-play-btn').textContent = '▶';
     }
 
