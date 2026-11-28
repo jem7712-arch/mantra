@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Mantra. — 확언 리마인더 &amp; 큐레이션</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --card: #ffffff;
+      --ink: #161514;
+      --muted: #78746d;
+      --line: #e7e3db;
+      --gold: #b8924a;
+      --gold-soft: rgba(184, 146, 74, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 14px 14px 80px;
+      line-height: 1.4;
+    }
+
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .brand { font-size: 16px; font-weight: 800; letter-spacing: 2px; }
+    .brand span { color: var(--gold); }
+    .top-right { display: flex; gap: 6px; align-items: center; }
+    .pill {
+      font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
+    }
+    .pill.dark { background: var(--ink); border-color: var(--ink); color: #faf8f5; }
+    .pill.gold { background: var(--gold-soft); border-color: rgba(184,146,74,0.35); color: #8c6a2b; }
+
+    /* 로그인 배너 */
+    .login-card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 14px; padding: 10px 12px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .login-txt { font-size: 12px; font-weight: 700; color: var(--ink); }
+    .login-txt small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 500; }
+    .login-btns { display: flex; gap: 6px; }
+    .btn-kakao { background: #fee500; color: #191919; border: none; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .btn-google { background: #f3f4f6; color: #111827; border: 1px solid #e5e7eb; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+
+    /* 3단계 사용법 가이드 스트립 */
+    .guide-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .g-step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 7px; text-align: center; }
+    .g-num { font-size: 10px; font-weight: 800; color: var(--gold); margin-bottom: 2px; }
+    .g-txt { font-size: 11px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+
+    /* 히어로 카드 */
+    .hero {
+      background: linear-gradient(145deg, #1b1a18 0%, #111110 100%);
+      color: #faf8f5;
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 10px;
+      box-shadow: 0 12px 28px rgba(22, 21, 20, 0.14);
+    }
+    .hero-top { display: flex; justify-content: space-between; font-size: 11px; color: #b7b2a8; margin-bottom: 8px; }
+    .hero-badge { color: #dec084; font-weight: 700; letter-spacing: 0.8px; }
+    .hero-quote { font-size: 16.5px; font-weight: 700; line-height: 1.45; margin-bottom: 12px; word-break: keep-all; min-height: 48px; }
+    .mood-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .mood-chip {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+      color: #d6d2ca; font-size: 11px; font-weight: 600;
+      padding: 6px 10px; border-radius: 999px; white-space: nowrap; cursor: pointer;
+    }
+    .mood-chip.active { background: #dec084; color: #161514; border-color: #dec084; font-weight: 700; }
+
+    /* 2단 벤토 */
+    .bento { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
+    .box-head { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+    .box-head strong { color: var(--ink); }
+
+    .chk-row { display: flex; align-items: center; gap: 7px; padding: 6px 0; border-bottom: 1px solid #f2efe9; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .chk-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .dot-c {
+      width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #cdc7bc; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 9px; color: transparent;
+    }
+    .chk-row.done .dot-c { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .chk-row.done span { text-decoration: line-through; color: var(--muted); }
+
+    /* 내 목소리 녹음기 */
+    .voice-wave { display: flex; align-items: center; gap: 3px; height: 26px; margin: 6px 0 8px; justify-content: center; }
+    .bar { width: 3px; background: var(--gold); border-radius: 99px; transition: height 0.2s; }
+    .voice-ctrl { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; }
+    .rec-btn { background: #161514; color: #dec084; border: none; border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .play-voice-btn { background: var(--gold-soft); color: #8c6a2b; border: none; border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+
+    /* 비전보드 3칸 */
+    .vision-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin-bottom: 10px; }
+    .vision-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .v-card {
+      border-radius: 12px; padding: 12px 8px; min-height: 76px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      color: #ffffff; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .v1 { background: linear-gradient(145deg, #2c2825, #141312); }
+    .v2 { background: linear-gradient(145deg, #3b4252, #1f242d); }
+    .v3 { background: linear-gradient(145deg, #4b3d2b, #231c14); }
+    .v-ico { font-size: 18px; }
+
+    /* 유튜브 바로 재생 */
+    .media-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin-bottom: 10px; }
+    .media-head { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .play-btn { width: 36px; height: 36px; border-radius: 10px; background: var(--ink); color: #dec084; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
+    .media-info { flex: 1; }
+    .media-kicker { font-size: 10px; font-weight: 700; color: var(--gold); }
+    .media-title { font-size: 12.5px; font-weight: 700; }
+    .media-time { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .yt-chips { display: flex; gap: 6px; margin-top: 9px; }
+    .yt-c { flex: 1; text-align: center; font-size: 11px; font-weight: 600; padding: 6px; border-radius: 8px; background: #f6f4ef; color: var(--muted); cursor: pointer; }
+    .yt-c.on { background: var(--gold-soft); color: #8c6a2b; font-weight: 700; }
+
+    /* 피드 + 징조 노트 */
+    .feed-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin-bottom: 10px; }
+    .add-row { display: flex; gap: 6px; margin-bottom: 8px; }
+    .add-input { flex: 1; background: #f6f4ef; border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px; font-size: 12px; color: var(--ink); }
+    .add-btn { background: var(--ink); color: #dec084; border: none; border-radius: 9px; padding: 0 11px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .feed-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid #f2efe9; font-size: 12px; }
+    .feed-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .feed-user { font-weight: 700; color: var(--muted); font-size: 11px; display: block; }
+    .feed-txt { font-weight: 600; color: var(--ink); }
+    .heart { font-size: 11px; font-weight: 700; color: #b8924a; background: var(--gold-soft); padding: 4px 9px; border-radius: 999px; white-space: nowrap; cursor: pointer; border: none; }
+
+    /* 토스트 메시지 */
+    .toast {
+      position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
+      background: rgba(22, 21, 20, 0.92); color: #faf8f5;
+      padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 99; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
+
+    /* 하단 고정 탭바 */
+    .tabbar {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 440px;
+      background: rgba(250, 248, 245, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--line);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 8px 0 10px; text-align: center;
+    }
+    .tb-item { font-size: 10px; font-weight: 600; color: var(--muted); cursor: pointer; }
+    .tb-item.on { color: var(--ink); font-weight: 800; }
+    .tb-ico { font-size: 16px; display: block; margin-bottom: 1px; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">Mantra<span>.</span></div>
+    <div class="top-right">
+      <div class="pill gold" id="streak-pill">🔥 6일 연속</div>
+      <div class="pill dark" onclick="showToast('카카오·Google 로그인 연동 준비 중이에요!')">로그인</div>
+    </div>
+  </div>
+
+  <div class="login-card">
+    <div class="login-txt">
+      내 기록·음성·비전보드 저장하기
+      <small>3초 간편 로그인으로 모든 기기 동기화</small>
+    </div>
+    <div class="login-btns">
+      <button class="btn-kakao" onclick="showToast('카카오 로그인 연결 준비 중이에요!')">카카오</button>
+      <button class="btn-google" onclick="showToast('Google 로그인 연결 준비 중이에요!')">Google</button>
+    </div>
+  </div>
+
+  <div class="guide-strip">
+    <div class="g-step"><div class="g-num">STEP 1</div><div class="g-txt">기분 선택 &amp;<br/>확언 읽기</div></div>
+    <div class="g-step"><div class="g-num">STEP 2</div><div class="g-txt">내 음성·영상<br/>3분 듣기</div></div>
+    <div class="g-step"><div class="g-num">STEP 3</div><div class="g-txt">체크 &amp; 알림<br/>연속 달성</div></div>
+  </div>
+
+  <div class="hero" id="sec-home">
+    <div class="hero-top">
+      <span class="hero-badge">TODAY'S AFFIRMATION</span>
+      <span>11.29 · 알림 08:30</span>
+    </div>
+    <div class="hero-quote" id="hero-quote">“돈과 좋은 기회는 내가 움직일 때마다 자연스럽게 내 쪽으로 모여든다.”</div>
+    <div class="mood-row">
+      <div class="mood-chip active" onclick="setMood('money', this)">💸 돈·재물</div>
+      <div class="mood-chip" onclick="setMood('love', this)">💘 짝사랑·연애</div>
+      <div class="mood-chip" onclick="setMood('luck', this)">🍀 행운·운빨</div>
+      <div class="mood-chip" onclick="setMood('anxious', this)">😰 불안 진정</div>
+      <div class="mood-chip" onclick="setMood('sleep', this)">🌙 수면 루틴</div>
+    </div>
+  </div>
+
+  <div class="bento" id="sec-voice">
+    <div class="box">
+      <div class="box-head"><span>오늘 루틴</span><strong id="routine-cnt">1 / 3</strong></div>
+      <div class="chk-row done" onclick="toggleCheck(this)"><div class="dot-c">✓</div><span>아침 확언 읽기</span></div>
+      <div class="chk-row" onclick="toggleCheck(this)"><div class="dot-c">✓</div><span>점심 리마인드</span></div>
+      <div class="chk-row" onclick="toggleCheck(this)"><div class="dot-c">✓</div><span>수면 감사 1줄</span></div>
+    </div>
+
+    <div class="box">
+      <div class="box-head"><span>🎙️ 내 목소리</span><strong id="voice-status">대기 중</strong></div>
+      <div class="voice-wave" id="wave">
+        <div class="bar" style="height:10px"></div>
+        <div class="bar" style="height:20px"></div>
+        <div class="bar" style="height:14px"></div>
+        <div class="bar" style="height:24px"></div>
+        <div class="bar" style="height:12px"></div>
+        <div class="bar" style="height:18px"></div>
+        <div class="bar" style="height:9px"></div>
+        <div class="bar" style="height:22px"></div>
+      </div>
+      <div class="voice-ctrl">
+        <button class="rec-btn" onclick="toggleRec(this)">● 녹음</button>
+        <button class="play-voice-btn" onclick="showToast('녹음된 내 목소리를 반복 재생해요 🎧')">▶ 00:18</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="vision-box" id="sec-vision">
+    <div class="box-head"><span>🖼️ 내 비전보드 (목표 3가지)</span><strong onclick="showToast('목표 사진 업로드 기능 준비 중!')" style="cursor:pointer">+ 사진 변경</strong></div>
+    <div class="vision-grid">
+      <div class="v-card v1" onclick="showToast('목표 1: 2027 내 작업실 ✨')"><span class="v-ico">🏙️</span><span>2027 내 작업실</span></div>
+      <div class="v-card v2" onclick="showToast('목표 2: 월 500 달성 💳')"><span class="v-ico">💳</span><span>월 500 달성</span></div>
+      <div class="v-card v3" onclick="showToast('목표 3: 도쿄 자유여행 ✈️')"><span class="v-ico">✈️</span><span>도쿄 자유여행</span></div>
+    </div>
+  </div>
+
+  <div class="media-box" id="sec-media">
+    <div class="media-head" onclick="showToast('유튜브 플레이어 재생 중 ▶')">
+      <div class="play-btn">▶</div>
+      <div class="media-info">
+        <div class="media-kicker">SITE PLAYER · 추천 유튜브</div>
+        <div class="media-title" id="yt-title">아침 10분 부자 마인드셋 확언</div>
+      </div>
+      <div class="media-time" id="yt-time">10:00</div>
+    </div>
+    <div class="yt-chips">
+      <div class="yt-c on" onclick="setVideo('아침 10분 부자 마인드셋 확언', '10:00', this)">☀️ 아침 10분</div>
+      <div class="yt-c" onclick="setVideo('잠재의식 짝사랑·연애 수면 확언', '32:15', this)">💘 연애 32분</div>
+      <div class="yt-c" onclick="setVideo('불안 비우고 행운 부르는 5분 정리', '05:40', this)">🍀 행운 5분</div>
+    </div>
+  </div>
+
+  <div class="feed-box" id="sec-feed">
+    <div class="box-head"><span>💬 실시간 확언 피드 &amp; 내 한 줄</span><strong>함께 응원하기</strong></div>
+    <div class="add-row">
+      <input class="add-input" id="feed-input" type="text" placeholder="오늘의 확언이나 작은 행운 남기기..." />
+      <button class="add-btn" onclick="addPost()">올리기</button>
+    </div>
+    <div id="feed-list">
+      <div class="feed-row">
+        <div><span class="feed-user">@seoul_vibe</span><span class="feed-txt">오늘도 나에게 유리한 흐름만 온다</span></div>
+        <button class="heart" onclick="likePost(this)">♥ 24</button>
+      </div>
+      <div class="feed-row">
+        <div><span class="feed-user">@min_study</span><span class="feed-txt">짝사랑 상대한테 먼저 연락 오는 날 ✨</span></div>
+        <button class="heart" onclick="likePost(this)">♥ 19</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="tabbar">
+    <div class="tb-item on" onclick="navTo('sec-home', this)"><span class="tb-ico">⊞</span>홈</div>
+    <div class="tb-item" onclick="navTo('sec-voice', this)"><span class="tb-ico">🎙️</span>내 음성</div>
+    <div class="tb-item" onclick="navTo('sec-vision', this)"><span class="tb-ico">🖼️</span>비전보드</div>
+    <div class="tb-item" onclick="navTo('sec-media', this)"><span class="tb-ico">▶</span>영상</div>
+    <div class="tb-item" onclick="navTo('sec-feed', this)"><span class="tb-ico">💬</span>피드</div>
+  </div>
+
+  <script>
+    var quotes = {
+      money: "“돈과 좋은 기회는 내가 움직일 때마다 자연스럽게 내 쪽으로 모여든다.”",
+      love: "“내가 진심으로 원하는 인연은 가장 자연스럽고 기분 좋은 타이밍에 다가온다.”",
+      luck: "“오늘 하루, 생각지도 못한 반가운 행운과 좋은 소식이 내 편이 되어준다.”",
+      anxious: "“조급해하지 않아도 괜찮다. 모든 흐름은 이미 내게 유리하게 맞춰지고 있다.”",
+      sleep: "“오늘도 충분했다. 잠든 사이에도 내가 바라는 일들이 조용히 준비되고 있다.”"
+    };
+    function setMood(key, el) {
+      document.querySelectorAll('.mood-chip').forEach(function(c) { c.classList.remove('active'); });
+      el.classList.add('active');
+      document.getElementById('hero-quote').textContent = quotes[key];
+    }
+    function toggleCheck(el) {
+      el.classList.toggle('done');
+      var done = document.querySelectorAll('.chk-row.done').length;
+      document.getElementById('routine-cnt').textContent = done + ' / 3';
+    }
+    var recording = false;
+    function toggleRec(btn) {
+      recording = !recording;
+      btn.textContent = recording ? '■ 중지' : '● 녹음';
+      document.getElementById('voice-status').textContent = recording ? '녹음 중...' : '저장됨';
+      showToast(recording ? '내 목소리 녹음을 시작했어요 🎙️' : '목소리가 저장됐어요!');
+    }
+    function setVideo(title, time, el) {
+      document.querySelectorAll('.yt-c').forEach(function(c) { c.classList.remove('on'); });
+      el.classList.add('on');
+      document.getElementById('yt-title').textContent = title;
+      document.getElementById('yt-time').textContent = time;
+    }
+    function likePost(btn) {
+      var n = parseInt(btn.textContent.replace(/[^0-9]/g, ''), 10) || 0;
+      btn.textContent = '♥ ' + (n + 1);
+    }
+    function addPost() {
+      var inp = document.getElementById('feed-input');
+      var val = inp.value.trim();
+      if (!val) return;
+      var row = document.createElement('div');
+      row.className = 'feed-row';
+      row.innerHTML = '<div><span class="feed-user">@나</span><span class="feed-txt"></span></div><button class="heart" onclick="likePost(this)">♥ 1</button>';
+      row.querySelector('.feed-txt').textContent = val;
+      document.getElementById('feed-list').prepend(row);
+      inp.value = '';
+      showToast('피드에 올렸어요 ✨');
+    }
+    function navTo(id, el) {
+      document.querySelectorAll('.tb-item').forEach(function(t) { t.classList.remove('on'); });
+      el.classList.add('on');
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    var toastTimer;
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() { t.classList.remove('show'); }, 2200);
+    }
+  </script>
+</body>
+</html>
