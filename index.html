@@ -604,7 +604,7 @@
           '<div class="goal-actions"><button class="g-btn pri">⚡ 5초 시작</button><button class="g-btn">' + (g.done ? '✓ 완료됨' : '완료 체크') + '</button></div>';
         card.querySelector('.goal-title').textContent = g.title;
         card.querySelector('.g-if').textContent = g.ifTxt;
-        card.querySelector('.goal-then').textContent = g.thenTxt;
+        card.querySelector('.g-then').textContent = g.thenTxt;
         card.querySelector('.del-btn').onclick = function() { goals.splice(idx, 1); saveGoals(); renderGoals(); };
         var btns = card.querySelectorAll('.g-btn');
         btns[0].onclick = function() { startFiveSec(btns[0], idx); };
