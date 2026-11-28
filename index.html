@@ -368,8 +368,8 @@
     </div>
     <div class="timer-row">
       <button class="t-pill on" onclick="pickTimer(3, this)">3분 무료</button>
-      <button class="t-pill" onclick="pickTimer(60, this)">1시간 🔒</button>
-      <button class="t-pill" onclick="pickTimer(480, this)">8시간 🔒</button>
+      <button class="t-pill" id="t-pill-60" onclick="pickTimer(60, this)">1시간 🔒</button>
+      <button class="t-pill" id="t-pill-480" onclick="pickTimer(480, this)">8시간 🔒</button>
       <button class="rec-btn" id="sleep-play-btn" style="margin-left:auto" onclick="toggleSleepAudio()">▶ 재생</button>
     </div>
   </div>
@@ -707,6 +707,10 @@
         if (title) title.textContent = '👑 Mantra Pro 이용 중';
         if (sub) sub.textContent = '8시간 수면 주파수 · 30일 맞춤 플랜 모두 열렸어요';
         if (btn) { btn.textContent = '활성화됨'; btn.disabled = true; }
+        var p60 = document.getElementById('t-pill-60');
+        var p480 = document.getElementById('t-pill-480');
+        if (p60) p60.textContent = '1시간';
+        if (p480) p480.textContent = '8시간';
       }
     }
     refreshProUI();
@@ -781,7 +785,9 @@
     }
 
     function buildPlan() {
-      var nm = (document.getElementById('plan-name').value || '').trim() || '나';
+      var rawNm = (document.getElementById('plan-name').value || '').trim();
+      var nm = rawNm || '나';
+      var titleNm = rawNm ? rawNm + '님의' : '나의';
       var g = document.getElementById('plan-goal').value;
       var box = document.getElementById('plan-out');
       var sets = {
@@ -811,7 +817,7 @@
         ]
       };
       var list = sets[g];
-      var html = '<strong>✨ ' + nm + '님의 맞춤 확언 플랜</strong><br/>' + list[0] + '<br/>' + list[1] + '<br/>' + list[2];
+      var html = '<strong>✨ ' + titleNm + ' 맞춤 확언 플랜</strong><br/>' + list[0] + '<br/>' + list[1] + '<br/>' + list[2];
       if (isPro) {
         html += '<br/><br/>👑 <strong>Pro 전체 로드맵:</strong><br/>' + list[3];
       } else {
