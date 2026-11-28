@@ -924,7 +924,8 @@
         ]
       };
       var list = sets[g];
-      var todayStr = new Date().toISOString().slice(0, 10);
+      var d = new Date();
+      var todayStr = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
       var startKey = 'mantra_plan_start_' + g;
       var startStr = null;
       try {
