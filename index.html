@@ -1050,10 +1050,14 @@
         txt.textContent = s.text;
         ico.textContent = s.ico;
         if (s.img) {
-          card.style.backgroundImage = 'linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.62)), url(' + s.img + ')';
+          card.style.backgroundImage = 'linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.65)), url(' + s.img + ')';
           card.style.backgroundSize = s.fit === 'contain' ? 'contain' : 'cover';
+          card.style.justifyContent = 'flex-end';
+          ico.style.display = 'none';
         } else {
           card.style.backgroundImage = '';
+          card.style.justifyContent = 'space-between';
+          ico.style.display = '';
         }
       });
     }
