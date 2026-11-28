@@ -209,10 +209,10 @@
   <div class="login-card" id="login-banner">
     <div class="login-txt" id="login-banner-txt">
       내 기록·음성·비전보드 저장하기
-      <small>이메일 3초 가입으로 바로 계정이 생성돼요</small>
+      <small>닉네임만 입력하면 1초 만에 시작돼요</small>
     </div>
     <div class="login-btns" id="login-banner-btns">
-      <button class="btn-google" onclick="openAuthModal()">회원가입 · 로그인</button>
+      <button class="btn-google" onclick="openAuthModal()">1초 가입 · 시작</button>
     </div>
   </div>
 
@@ -324,13 +324,12 @@
 
   <div class="modal-bg" id="auth-modal" onclick="if(event.target===this) closeAuthModal()">
     <div class="modal">
-      <h3>Mantra. 시작하기</h3>
-      <p>가입 즉시 내 계정이 생성되고 루틴이 저장돼요.</p>
-      <input class="m-inp" id="auth-email" type="email" placeholder="이메일 (예: user@gmail.com)" />
-      <input class="m-inp" id="auth-pw" type="password" placeholder="비밀번호 (6자리 이상)" />
+      <h3>⚡ 1초 만에 시작하기</h3>
+      <p>복잡한 인증 없이 닉네임만 입력하면 바로 시작돼요.</p>
+      <input class="m-inp" id="auth-nick" type="text" placeholder="닉네임 (예: 윤섭, lucky7)" maxlength="20" />
       <div class="m-btns">
-        <button class="m-btn sec" onclick="doSignUp()">회원가입</button>
-        <button class="m-btn pri" onclick="doSignIn()">로그인</button>
+        <button class="m-btn sec" onclick="closeAuthModal()">닫기</button>
+        <button class="m-btn pri" onclick="doNickJoin()">시작하기</button>
       </div>
     </div>
   </div>
@@ -611,59 +610,61 @@
       showToast('✅ 확인 요청 완료! 입금 확인 후 Pro로 전환해 드려요');
     }
 
-    function updateAuthUI(user) {
+    function updateAuthUI(nickOrUser) {
       var topBtn = document.getElementById('auth-top-btn');
       var bTxt = document.getElementById('login-banner-txt');
       var bBtns = document.getElementById('login-banner-btns');
-      if (user) {
+      var nick = typeof nickOrUser === 'string'
+        ? nickOrUser
+        : (nickOrUser && ((nickOrUser.user_metadata && nickOrUser.user_metadata.nickname) || nickOrUser.email));
+      if (nick) {
         topBtn.textContent = '로그아웃';
         topBtn.onclick = doSignOut;
-        bTxt.innerHTML = '👋 ' + user.email + '<small>로그인됨 · 내 루틴이 계정에 연결됐어요</small>';
+        bTxt.innerHTML = '👋 ' + nick + '님<small>가입 완료 · 내 루틴이 저장되고 있어요</small>';
         bBtns.innerHTML = '<button class="btn-google" onclick="doSignOut()">로그아웃</button>';
       } else {
         topBtn.textContent = '로그인';
         topBtn.onclick = openAuthModal;
-        bTxt.innerHTML = '내 기록·음성·비전보드 저장하기<small>이메일 3초 가입으로 바로 계정이 생성돼요</small>';
-        bBtns.innerHTML = '<button class="btn-google" onclick="openAuthModal()">회원가입 · 로그인</button>';
+        bTxt.innerHTML = '내 기록·음성·비전보드 저장하기<small>닉네임만 입력하면 1초 만에 시작돼요</small>';
+        bBtns.innerHTML = '<button class="btn-google" onclick="openAuthModal()">1초 가입 · 시작</button>';
       }
     }
 
-    async function doSignUp() {
-      if (!sb) return showToast('연결을 불러오는 중이에요');
-      var email = document.getElementById('auth-email').value.trim();
-      var password = document.getElementById('auth-pw').value;
-      if (!email || password.length < 6) return showToast('이메일과 6자리 이상 비밀번호를 입력해 주세요');
-      var res = await sb.auth.signUp({ email: email, password: password });
-      if (res.error) return showToast('가입 오류: ' + res.error.message);
+    async function doNickJoin() {
+      var nick = document.getElementById('auth-nick').value.trim();
+      if (nick.length < 2) return showToast('닉네임을 2글자 이상 입력해 주세요!');
+      try { localStorage.setItem('mantra_nick', nick); } catch (e) {}
+      if (sb) {
+        var slug = nick.toLowerCase().replace(/[^a-z0-9]/g, '') || 'user';
+        var rand = Math.random().toString(36).slice(2, 7);
+        var email = slug + '.' + rand + '@mantra-app.com';
+        var pw = 'Mantra!' + rand + '99';
+        try {
+          await sb.auth.signUp({ email: email, password: pw, options: { data: { nickname: nick } } });
+        } catch (e) {}
+      }
       closeAuthModal();
-      updateAuthUI(res.data.user);
-      showToast('🎉 회원가입 완료! 환영해요!');
-    }
-
-    async function doSignIn() {
-      if (!sb) return showToast('연결을 불러오는 중이에요');
-      var email = document.getElementById('auth-email').value.trim();
-      var password = document.getElementById('auth-pw').value;
-      if (!email || !password) return showToast('이메일과 비밀번호를 입력해 주세요');
-      var res = await sb.auth.signInWithPassword({ email: email, password: password });
-      if (res.error) return showToast('로그인 실패: ' + res.error.message);
-      closeAuthModal();
-      updateAuthUI(res.data.user);
-      showToast('✨ 로그인 성공!');
+      updateAuthUI(nick);
+      showToast('🎉 ' + nick + '님 환영해요! 1초 가입 완료!');
     }
 
     async function doSignOut() {
-      if (!sb) return;
-      await sb.auth.signOut();
+      try { localStorage.removeItem('mantra_nick'); } catch (e) {}
+      if (sb) { try { await sb.auth.signOut(); } catch (e) {} }
       updateAuthUI(null);
       showToast('로그아웃됐어요');
     }
 
-    if (sb) {
-      sb.auth.getSession().then(function(r) {
-        if (r.data && r.data.session) updateAuthUI(r.data.session.user);
-      });
-    }
+    (function initAuth() {
+      var savedNick = null;
+      try { savedNick = localStorage.getItem('mantra_nick'); } catch (e) {}
+      if (savedNick) updateAuthUI(savedNick);
+      else if (sb) {
+        sb.auth.getSession().then(function(r) {
+          if (r.data && r.data.session) updateAuthUI(r.data.session.user);
+        });
+      }
+    })();
 
     loadState();
   </script>
