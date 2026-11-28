@@ -342,21 +342,12 @@
   </div>
 
   <div class="feed-box" id="sec-feed">
-    <div class="box-head"><span>💬 실시간 확언 피드 &amp; 내 한 줄</span><strong>올리면 자동 체크</strong></div>
+    <div class="box-head"><span>📝 내 확언 기록장</span><strong id="notes-count">총 0개</strong></div>
     <div class="add-row">
-      <input class="add-input" id="feed-input" type="text" placeholder="오늘의 확언이나 작은 행운 남기기..." />
-      <button class="add-btn" onclick="addPost()">올리기</button>
+      <input class="add-input" id="feed-input" type="text" placeholder="오늘 나에게 남길 확언 한 줄..." />
+      <button class="add-btn" onclick="addPost()">남기기</button>
     </div>
-    <div id="feed-list">
-      <div class="feed-row">
-        <div><span class="feed-user">@seoul_vibe</span><span class="feed-txt">오늘도 나에게 유리한 흐름만 온다</span></div>
-        <button class="heart" onclick="likePost(this)">♥ 24</button>
-      </div>
-      <div class="feed-row">
-        <div><span class="feed-user">@min_study</span><span class="feed-txt">짝사랑 상대한테 먼저 연락 오는 날 ✨</span></div>
-        <button class="heart" onclick="likePost(this)">♥ 19</button>
-      </div>
-    </div>
+    <div id="feed-list"></div>
   </div>
 
   <div class="pro-card" id="sec-sleep">
@@ -457,12 +448,27 @@
     </div>
   </div>
 
+  <div class="modal-bg" id="tut-modal" onclick="if(event.target===this) finishTut()">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <span style="font-size:11px; font-weight:800; color:var(--gold);" id="tut-step-tag">WELCOME · 1 / 3</span>
+        <span style="font-size:11px; color:var(--muted); cursor:pointer;" onclick="finishTut()">건너뛰기</span>
+      </div>
+      <h3 id="tut-title">🎙️ 내 목소리로 루틴 자동 체크</h3>
+      <p id="tut-desc" style="min-height:42px; line-height:1.5;">내 목소리로 확언을 녹음하거나 기록장에 한 줄을 남기면 오늘의 루틴이 자동으로 완료돼요.</p>
+      <div class="m-btns">
+        <button class="m-btn sec" onclick="finishTut()">바로 시작</button>
+        <button class="m-btn pri" id="tut-next-btn" onclick="nextTut()">다음 →</button>
+      </div>
+    </div>
+  </div>
+
   <div class="tabbar">
     <div class="tb-item on" onclick="navTo('sec-home', this)"><span class="tb-ico">⊞</span>홈</div>
     <div class="tb-item" onclick="navTo('sec-voice', this)"><span class="tb-ico">🎙️</span>내 음성</div>
     <div class="tb-item" onclick="navTo('sec-vision', this)"><span class="tb-ico">🖼️</span>비전보드</div>
     <div class="tb-item" onclick="navTo('sec-media', this)"><span class="tb-ico">▶</span>영상</div>
-    <div class="tb-item" onclick="navTo('sec-feed', this)"><span class="tb-ico">💬</span>피드</div>
+    <div class="tb-item" onclick="navTo('sec-feed', this)"><span class="tb-ico">📝</span>기록장</div>
   </div>
 
   <script>
@@ -653,35 +659,62 @@
       document.getElementById('media-play-btn').textContent = '▶';
     }
 
-    /* 피드 글 올리기 -> 자동 체크 + localStorage 저장 */
+    /* 내 확언 기록장 (영구 저장) */
+    var myNotes = [];
+    try { myNotes = JSON.parse(localStorage.getItem('mantra_my_notes') || '[]'); } catch (e) { myNotes = []; }
+
+    function saveMyNotes() {
+      try { localStorage.setItem('mantra_my_notes', JSON.stringify(myNotes)); } catch (e) {}
+    }
+
     function renderUserPosts() {
       var list = document.getElementById('feed-list');
-      state.posts.slice().reverse().forEach(function(txt) {
+      var cnt = document.getElementById('notes-count');
+      if (!list) return;
+      if (cnt) cnt.textContent = '총 ' + myNotes.length + '개';
+      list.innerHTML = '';
+      if (myNotes.length === 0) {
+        list.innerHTML = '<div style="font-size:11.5px; color:var(--muted); text-align:center; padding:12px 0;">아직 쓴 확언이 없어요. 오늘 첫 확언을 남겨보세요 ✨</div>';
+        return;
+      }
+      myNotes.forEach(function(item, idx) {
         var row = document.createElement('div');
         row.className = 'feed-row';
-        row.innerHTML = '<div><span class="feed-user">@나 (오늘 기록)</span><span class="feed-txt"></span></div><button class="heart" onclick="likePost(this)">♥ 1</button>';
-        row.querySelector('.feed-txt').textContent = txt;
-        list.prepend(row);
+        var left = document.createElement('div');
+        var dt = document.createElement('span');
+        dt.className = 'feed-user';
+        dt.textContent = item.date;
+        var tx = document.createElement('span');
+        tx.className = 'feed-txt';
+        tx.textContent = item.text;
+        left.appendChild(dt);
+        left.appendChild(tx);
+        var del = document.createElement('button');
+        del.className = 'heart';
+        del.textContent = '삭제';
+        del.onclick = function() {
+          myNotes.splice(idx, 1);
+          saveMyNotes();
+          renderUserPosts();
+        };
+        row.appendChild(left);
+        row.appendChild(del);
+        list.appendChild(row);
       });
-    }
-    function likePost(btn) {
-      var n = parseInt(btn.textContent.replace(/[^0-9]/g, ''), 10) || 0;
-      btn.textContent = '♥ ' + (n + 1);
     }
     function addPost() {
       var inp = document.getElementById('feed-input');
       var val = inp.value.trim();
-      if (!val) return;
-      state.posts.push(val);
-      saveState();
-      var row = document.createElement('div');
-      row.className = 'feed-row';
-      row.innerHTML = '<div><span class="feed-user">@나 (오늘 기록)</span><span class="feed-txt"></span></div><button class="heart" onclick="likePost(this)">♥ 1</button>';
-      row.querySelector('.feed-txt').textContent = val;
-      document.getElementById('feed-list').prepend(row);
+      if (!val) return showToast('확언을 한 줄 입력해 주세요!');
+      var now = new Date();
+      var stamp = (now.getMonth() + 1) + '.' + now.getDate() + ' ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      myNotes.unshift({ date: stamp, text: val });
+      saveMyNotes();
+      renderUserPosts();
       inp.value = '';
       completeTask('feed', '한 줄 기록하기');
     }
+    renderUserPosts();
 
     function navTo(id, el) {
       document.querySelectorAll('.tb-item').forEach(function(t) { t.classList.remove('on'); });
@@ -1121,6 +1154,36 @@
         if (localStorage.getItem('mantra_theme') === 'dark') {
           document.body.classList.add('dark');
           document.getElementById('theme-pill').textContent = '☀️';
+        }
+      } catch (e) {}
+    })();
+
+    var tutStep = 0;
+    var tutData = [
+      { tag: 'WELCOME · 1 / 3', title: '🎙️ 내 목소리로 루틴 자동 체크', desc: '내 목소리로 확언을 녹음하거나 기록장에 한 줄을 남기면 오늘의 루틴이 자동으로 완료돼요.' },
+      { tag: 'VISION · 2 / 3', title: '🖼️ 내 비전보드 & 30일 플랜', desc: '이루고 싶은 목표 3가지를 내 사진으로 채우고, 매일 자정에 하나씩 열리는 30일 플랜을 따라가 보세요.' },
+      { tag: 'SOUND · 3 / 3', title: '🎧 광고 없는 수면 주파수 & 영상', desc: '432Hz·528Hz 순음 주파수와 주간 추천 영상으로 하루를 마무리하면 오늘의 끌어당김 루틴 끝!' }
+    ];
+    function renderTut() {
+      var d = tutData[tutStep];
+      document.getElementById('tut-step-tag').textContent = d.tag;
+      document.getElementById('tut-title').textContent = d.title;
+      document.getElementById('tut-desc').textContent = d.desc;
+      document.getElementById('tut-next-btn').textContent = tutStep === 2 ? 'Mantra 시작하기 ✨' : '다음 →';
+    }
+    function nextTut() {
+      if (tutStep < 2) { tutStep++; renderTut(); }
+      else finishTut();
+    }
+    function finishTut() {
+      document.getElementById('tut-modal').classList.remove('open');
+      try { localStorage.setItem('mantra_seen_tut', '1'); } catch (e) {}
+    }
+    (function initTut() {
+      try {
+        if (localStorage.getItem('mantra_seen_tut') !== '1') {
+          renderTut();
+          document.getElementById('tut-modal').classList.add('open');
         }
       } catch (e) {}
     })();
