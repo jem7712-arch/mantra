@@ -924,13 +924,26 @@
         ]
       };
       var list = sets[g];
-      var limit = isPro ? 30 : 3;
-      var html = '<strong>✨ ' + titleNm + ' 맞춤 30일 확언 플랜</strong>';
-      for (var i = 0; i < limit; i++) {
+      var todayStr = new Date().toISOString().slice(0, 10);
+      var startKey = 'mantra_plan_start_' + g;
+      var startStr = null;
+      try {
+        startStr = localStorage.getItem(startKey);
+        if (!startStr) { startStr = todayStr; localStorage.setItem(startKey, startStr); }
+      } catch (e) { startStr = todayStr; }
+      var diffDays = Math.max(1, Math.floor((new Date(todayStr) - new Date(startStr)) / 86400000) + 1);
+      var unlocked = isPro ? Math.min(30, diffDays) : Math.min(3, diffDays);
+
+      var html = '<strong>✨ ' + titleNm + ' 맞춤 30일 플랜 (' + unlocked + '/30일차 열림)</strong>';
+      for (var i = 0; i < unlocked; i++) {
         html += '<div class="plan-day"><b>Day ' + (i + 1) + '</b>' + list[i] + '</div>';
       }
-      if (!isPro) {
-        html += '<div class="plan-lock" onclick="openProModal()">🔒 Day 4~30 전체 플랜(27일치)은 Pro에서 바로 열려요 (월 4,900원)</div>';
+      if (unlocked < 30) {
+        if (!isPro && diffDays >= 3) {
+          html += '<div class="plan-lock" onclick="openProModal()">🔒 Day 4~30은 Pro에서 매일 1일씩 열려요 (월 4,900원)</div>';
+        } else {
+          html += '<div class="plan-lock" style="cursor:default;">⏳ Day ' + (unlocked + 1) + '은 내일 자정에 열려요! 내일 다시 와주세요 ✨</div>';
+        }
       }
       box.innerHTML = html;
       box.classList.add('show');
