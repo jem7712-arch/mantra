@@ -18,6 +18,22 @@
       --gold-soft: rgba(184, 146, 74, 0.12);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif; -webkit-tap-highlight-color: transparent; }
+    body.dark {
+      --bg: #0f0e0d;
+      --card: #1a1917;
+      --ink: #f3efe6;
+      --muted: #9e978b;
+      --line: #2d2b27;
+      --gold: #dec084;
+      --gold-soft: #292214;
+    }
+    body.dark .tabbar { background: rgba(20, 19, 17, 0.94); }
+    body.dark .m-inp, body.dark .feed-inp, body.dark .acct-box, body.dark .cat-chip { background: #23211e; color: var(--ink); }
+    body.dark .cat-chip.on { background: #dec084; color: #161514; }
+    body.dark .m-btn.sec { background: #2a2824; color: var(--ink); }
+    body.dark .pill.dark, body.dark .btn-google { background: #dec084; color: #161514; }
+    body.dark .rec-btn { background: #dec084; color: #161514; }
+    body.dark .login-card { background: #1a1917; }
     body {
       background: var(--bg);
       color: var(--ink);
@@ -203,6 +219,7 @@
   <div class="topbar">
     <div class="brand">Mantra<span>.</span></div>
     <div class="top-right">
+      <div class="pill gold" id="theme-pill" onclick="toggleTheme()" style="cursor:pointer">🌙</div>
       <div class="pill gold" id="streak-pill">🔥 1일차</div>
       <div class="pill dark" id="auth-top-btn" onclick="openAuthModal()">로그인</div>
     </div>
@@ -753,6 +770,20 @@
       closeVisionModal();
       showToast('✨ 비전보드 목표가 저장됐어요!');
     }
+
+    function toggleTheme() {
+      var isDark = document.body.classList.toggle('dark');
+      document.getElementById('theme-pill').textContent = isDark ? '☀️' : '🌙';
+      try { localStorage.setItem('mantra_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+    (function initTheme() {
+      try {
+        if (localStorage.getItem('mantra_theme') === 'dark') {
+          document.body.classList.add('dark');
+          document.getElementById('theme-pill').textContent = '☀️';
+        }
+      } catch (e) {}
+    })();
 
     loadVision();
     loadState();
