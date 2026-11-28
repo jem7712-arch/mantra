@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Mantra." />
+  <meta name="theme-color" content="#161514" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon.png" />
   <title>Mantra. — 확언 리마인더 &amp; 큐레이션</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -337,6 +341,10 @@
       <p>내 음성 무제한 · 비전보드 · 맞춤 알림</p>
     </div>
     <button class="pro-cta" onclick="openProModal()">신청하기</button>
+  </div>
+
+  <div id="pwa-tip" style="display:none; text-align:center; font-size:11px; color:var(--muted); padding:6px 4px 2px;">
+    📱 Safari <strong>공유(↑) → 홈 화면에 추가</strong>하면 진짜 앱처럼 아이콘으로 켜져요!
   </div>
 
   <div class="toast" id="toast"></div>
@@ -783,6 +791,12 @@
           document.getElementById('theme-pill').textContent = '☀️';
         }
       } catch (e) {}
+    })();
+
+    (function initPwaTip() {
+      var isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+      var tip = document.getElementById('pwa-tip');
+      if (tip && !isStandalone) tip.style.display = 'block';
     })();
 
     loadVision();

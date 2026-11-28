@@ -1,0 +1,16 @@
+{
+  "name": "Mantra. — 확언 리마인더",
+  "short_name": "Mantra.",
+  "start_url": "/mantra/",
+  "display": "standalone",
+  "background_color": "#0f0e0d",
+  "theme_color": "#161514",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
