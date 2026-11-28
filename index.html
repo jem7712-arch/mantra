@@ -196,6 +196,26 @@
     .acct-info small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
     .copy-btn { background: var(--ink); color: #dec084; border: none; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
 
+    /* Pro 사운드 & 30일 플랜 */
+    .pro-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin-bottom: 10px; }
+    .pro-tag { display: inline-block; background: #161514; color: #dec084; font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 99px; margin-left: 5px; }
+    .freq-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0; }
+    .freq-btn {
+      border: 1px solid var(--line); background: #f6f4ef; color: var(--ink);
+      border-radius: 10px; padding: 7px 4px; font-size: 11px; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .freq-btn.on { background: #161514; color: #dec084; border-color: #161514; }
+    .timer-row { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
+    .t-pill { border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .t-pill.on { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+    .plan-out { background: #f6f4ef; border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: 12px; line-height: 1.55; display: none; }
+    .plan-out.show { display: block; }
+    .plan-lock { margin-top: 8px; padding: 9px; border-radius: 10px; background: rgba(184, 146, 74, 0.14); font-size: 11.5px; font-weight: 700; text-align: center; cursor: pointer; color: #8c6a2b; }
+    body.dark .freq-btn { background: #23211e; color: var(--ink); }
+    body.dark .freq-btn.on { background: #dec084; color: #161514; }
+    body.dark .plan-out { background: #23211e; color: var(--ink); }
+    body.dark .pro-tag { background: #dec084; color: #161514; }
+
     .toast {
       position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
       background: rgba(22, 21, 20, 0.92); color: #faf8f5;
@@ -335,12 +355,49 @@
     </div>
   </div>
 
+  <div class="pro-card" id="sec-sleep">
+    <div class="box-head">
+      <span>🎧 광고 없는 수면 주파수 <span class="pro-tag">PRO</span></span>
+      <strong id="sleep-status" style="color:var(--muted)">대기 중</strong>
+    </div>
+    <div class="freq-row">
+      <button class="freq-btn on" onclick="pickFreq(432, this)">432Hz</button>
+      <button class="freq-btn" onclick="pickFreq(528, this)">528Hz</button>
+      <button class="freq-btn" onclick="pickFreq(211.44, this)">211Hz</button>
+      <button class="freq-btn" onclick="pickFreq(4096, this)">4096Hz</button>
+    </div>
+    <div class="timer-row">
+      <button class="t-pill on" onclick="pickTimer(3, this)">3분 무료</button>
+      <button class="t-pill" onclick="pickTimer(60, this)">1시간 🔒</button>
+      <button class="t-pill" onclick="pickTimer(480, this)">8시간 🔒</button>
+      <button class="rec-btn" id="sleep-play-btn" style="margin-left:auto" onclick="toggleSleepAudio()">▶ 재생</button>
+    </div>
+  </div>
+
+  <div class="pro-card" id="sec-plan">
+    <div class="box-head">
+      <span>🔮 내 고민 맞춤 30일 플랜 <span class="pro-tag">PRO</span></span>
+      <strong style="color:var(--muted)">1~3일 무료</strong>
+    </div>
+    <div style="display:flex; gap:6px; margin-bottom:6px;">
+      <input class="feed-inp" id="plan-name" placeholder="이름/닉네임" style="max-width:110px;" />
+      <select class="feed-inp" id="plan-goal">
+        <option value="money">💰 돈·재물 끌어당김</option>
+        <option value="love">💘 짝사랑·연애</option>
+        <option value="luck">🍀 시험·합격·운빨</option>
+        <option value="calm">🧘 불안 진정·자존감</option>
+      </select>
+      <button class="feed-btn" onclick="buildPlan()">생성</button>
+    </div>
+    <div class="plan-out" id="plan-out"></div>
+  </div>
+
   <div class="pro-banner">
     <div>
-      <h4>✨ Mantra Pro · 월 4,900원</h4>
-      <p>내 음성 무제한 · 비전보드 · 맞춤 알림</p>
+      <h4 id="pro-banner-title">✨ Mantra Pro · 월 4,900원</h4>
+      <p id="pro-banner-sub">8시간 수면 주파수 · 30일 맞춤 플랜 잠금해제</p>
     </div>
-    <button class="pro-cta" onclick="openProModal()">신청하기</button>
+    <button class="pro-cta" id="pro-banner-btn" onclick="openProModal()">신청하기</button>
   </div>
 
   <div id="pwa-tip" style="display:none; text-align:center; font-size:11px; color:var(--muted); padding:6px 4px 2px;">
@@ -370,9 +427,13 @@
         <button class="copy-btn" onclick="copyAcct()">복사</button>
       </div>
       <input class="m-inp" id="pro-depositor" type="text" placeholder="입금자명 또는 가입 이메일" />
-      <div class="m-btns">
+      <div class="m-btns" style="margin-bottom:10px;">
         <button class="m-btn sec" onclick="closeProModal()">닫기</button>
         <button class="m-btn pri" onclick="submitPro()">이체 완료</button>
+      </div>
+      <div style="border-top:1px solid var(--line); padding-top:10px; display:flex; gap:6px;">
+        <input class="m-inp" id="pro-code" type="text" placeholder="승인 코드 입력 (입금 확인 후 안내)" style="margin-bottom:0;" />
+        <button class="copy-btn" onclick="unlockProWithCode()">해제</button>
       </div>
     </div>
   </div>
@@ -634,6 +695,131 @@
     var SUPABASE_URL = 'https://znqyzdsyzdvwwakjurmm.supabase.co';
     var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpucXl6ZHN5emR2d3dha2p1cm1tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NzUwMDAsImV4cCI6MjExMTQ1MTAwMH0.of-uCvbng13hUD9xeJkRZNFK6xC8zHuEkWAzOZw1FhY';
     var sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+    var isPro = false;
+    try { isPro = localStorage.getItem('mantra_pro_active') === '1'; } catch (e) {}
+
+    function refreshProUI() {
+      var title = document.getElementById('pro-banner-title');
+      var sub = document.getElementById('pro-banner-sub');
+      var btn = document.getElementById('pro-banner-btn');
+      if (isPro) {
+        if (title) title.textContent = '👑 Mantra Pro 이용 중';
+        if (sub) sub.textContent = '8시간 수면 주파수 · 30일 맞춤 플랜 모두 열렸어요';
+        if (btn) { btn.textContent = '활성화됨'; btn.disabled = true; }
+      }
+    }
+    refreshProUI();
+
+    function unlockProWithCode() {
+      var code = (document.getElementById('pro-code').value || '').trim().toUpperCase();
+      if (code === 'MANTRA4900' || code === 'PRO2026') {
+        isPro = true;
+        try { localStorage.setItem('mantra_pro_active', '1'); } catch (e) {}
+        refreshProUI();
+        closeProModal();
+        showToast('👑 Mantra Pro가 활성화됐어요! 모든 기능이 열렸습니다');
+      } else {
+        showToast('승인 코드가 맞지 않아요. 입금 확인 후 받은 코드를 입력해 주세요');
+      }
+    }
+
+    var sleepCtx = null, sleepOsc = null, sleepGain = null, sleepTimerId = null;
+    var sleepFreq = 432, sleepMins = 3, sleepPlaying = false;
+
+    function pickFreq(hz, el) {
+      sleepFreq = hz;
+      document.querySelectorAll('.freq-btn').forEach(function(b) { b.classList.remove('on'); });
+      el.classList.add('on');
+      if (sleepPlaying && sleepOsc) sleepOsc.frequency.setValueAtTime(hz, sleepCtx.currentTime);
+    }
+
+    function pickTimer(mins, el) {
+      if (mins > 3 && !isPro) {
+        showToast('🔒 1~8시간 수면 타이머는 Pro 전용이에요!');
+        openProModal();
+        return;
+      }
+      sleepMins = mins;
+      document.querySelectorAll('.t-pill').forEach(function(b) { b.classList.remove('on'); });
+      el.classList.add('on');
+    }
+
+    function toggleSleepAudio() {
+      var btn = document.getElementById('sleep-play-btn');
+      var st = document.getElementById('sleep-status');
+      if (sleepPlaying) {
+        if (sleepOsc) { try { sleepOsc.stop(); } catch (e) {} sleepOsc = null; }
+        if (sleepTimerId) { clearTimeout(sleepTimerId); sleepTimerId = null; }
+        sleepPlaying = false;
+        btn.textContent = '▶ 재생';
+        st.textContent = '대기 중';
+        return;
+      }
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!sleepCtx) sleepCtx = new AC();
+        if (sleepCtx.state === 'suspended') sleepCtx.resume();
+        sleepOsc = sleepCtx.createOscillator();
+        sleepGain = sleepCtx.createGain();
+        sleepOsc.type = 'sine';
+        sleepOsc.frequency.setValueAtTime(sleepFreq, sleepCtx.currentTime);
+        sleepGain.gain.setValueAtTime(0.06, sleepCtx.currentTime);
+        sleepOsc.connect(sleepGain);
+        sleepGain.connect(sleepCtx.destination);
+        sleepOsc.start();
+        sleepPlaying = true;
+        btn.textContent = '■ 정지';
+        st.textContent = sleepFreq + 'Hz · ' + sleepMins + '분 타이머';
+        sleepTimerId = setTimeout(function() {
+          if (sleepPlaying) toggleSleepAudio();
+          showToast('🌙 수면 주파수 타이머가 종료됐어요');
+        }, sleepMins * 60 * 1000);
+      } catch (e) {
+        showToast('오디오 재생을 시작할 수 없어요');
+      }
+    }
+
+    function buildPlan() {
+      var nm = (document.getElementById('plan-name').value || '').trim() || '나';
+      var g = document.getElementById('plan-goal').value;
+      var box = document.getElementById('plan-out');
+      var sets = {
+        money: [
+          'Day 1: "' + nm + '에게 돈과 기회는 매일 자연스럽게 흘러든다." (아침 3회)',
+          'Day 2: 지출할 때마다 "이 돈은 10배가 되어 돌아온다" 속으로 말하기',
+          'Day 3: 오늘 딱 1가지 작은 수익·정리 행동 실행하기',
+          'Day 4~30: 수익 캘린더 기록 + 528Hz 10분 집중 루틴 + 주간 감사 확언'
+        ],
+        love: [
+          'Day 1: "' + nm + '은(는) 사랑받고 먼저 연락받을 가치가 충분하다."',
+          'Day 2: 상대 반응 집착 대신 오늘 내 기분 좋은 일 1가지 하기',
+          'Day 3: 부담 없는 안부·가벼운 공감 한 줄 보내보기',
+          'Day 4~30: 매력 자존감 30일 미션 + 432Hz 취침 루틴'
+        ],
+        luck: [
+          'Day 1: "' + nm + '에게 필요한 운과 타이밍은 항상 정확하게 맞는다."',
+          'Day 2: 미뤄둔 할 일 중 5분짜리 1개 바로 끝내기',
+          'Day 3: 오늘 운 좋았던 작은 일 3가지 적기',
+          'Day 4~30: 시험·합격 시각화 30일 챌린지 + 4096Hz 집중 루틴'
+        ],
+        calm: [
+          'Day 1: "' + nm + '의 오늘은 안전하고 모든 일은 결국 잘 풀린다."',
+          'Day 2: 4초 들이마시고 6초 내쉬며 어깨 힘 빼기 5회',
+          'Day 3: 스마트폰 끄고 10분 산책 또는 스트레칭',
+          'Day 4~30: 불안 리셋 30일 가이드 + 211Hz 깊은 이완 루틴'
+        ]
+      };
+      var list = sets[g];
+      var html = '<strong>✨ ' + nm + '님의 맞춤 확언 플랜</strong><br/>' + list[0] + '<br/>' + list[1] + '<br/>' + list[2];
+      if (isPro) {
+        html += '<br/><br/>👑 <strong>Pro 전체 로드맵:</strong><br/>' + list[3];
+      } else {
+        html += '<div class="plan-lock" onclick="openProModal()">🔒 Day 4~30 전체 플랜은 Pro에서 바로 열려요 (월 4,900원)</div>';
+      }
+      box.innerHTML = html;
+      box.classList.add('show');
+    }
 
     function openAuthModal() { document.getElementById('auth-modal').classList.add('open'); }
     function closeAuthModal() { document.getElementById('auth-modal').classList.remove('open'); }
