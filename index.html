@@ -814,7 +814,14 @@
       var val = inp.value.trim();
       if (!val) return showToast('확언을 한 줄 입력해 주세요!');
       var now = new Date();
-      var stamp = (now.getMonth() + 1) + '.' + now.getDate() + ' ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      var todayIso = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+      var startIso = null;
+      try {
+        startIso = localStorage.getItem('mantra_journal_start');
+        if (!startIso) { startIso = todayIso; localStorage.setItem('mantra_journal_start', startIso); }
+      } catch (e) { startIso = todayIso; }
+      var dayNum = Math.max(1, Math.floor((new Date(todayIso) - new Date(startIso)) / 86400000) + 1);
+      var stamp = 'Day ' + dayNum + ' · ' + (now.getMonth() + 1) + '.' + now.getDate();
       myNotes.unshift({ date: stamp, text: val });
       saveMyNotes(); renderUserPosts(); inp.value = '';
       markRoutine('note', '확언 한 줄 기록');
