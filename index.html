@@ -37,7 +37,6 @@
     .pill.dark { background: var(--ink); border-color: var(--ink); color: #faf8f5; }
     .pill.gold { background: var(--gold-soft); border-color: rgba(184,146,74,0.35); color: #8c6a2b; }
 
-    /* 로그인 배너 */
     .login-card {
       background: var(--card); border: 1px solid var(--line);
       border-radius: 14px; padding: 10px 12px; margin-bottom: 10px;
@@ -49,13 +48,11 @@
     .btn-kakao { background: #fee500; color: #191919; border: none; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 800; cursor: pointer; }
     .btn-google { background: #f3f4f6; color: #111827; border: 1px solid #e5e7eb; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
 
-    /* 3단계 사용법 가이드 스트립 */
     .guide-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
     .g-step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 7px; text-align: center; }
     .g-num { font-size: 10px; font-weight: 800; color: var(--gold); margin-bottom: 2px; }
     .g-txt { font-size: 11px; font-weight: 700; color: var(--ink); line-height: 1.3; }
 
-    /* 히어로 카드 */
     .hero {
       background: linear-gradient(145deg, #1b1a18 0%, #111110 100%);
       color: #faf8f5;
@@ -75,29 +72,30 @@
     }
     .mood-chip.active { background: #dec084; color: #161514; border-color: #dec084; font-weight: 700; }
 
-    /* 2단 벤토 */
     .bento { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
     .box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
     .box-head { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
     .box-head strong { color: var(--ink); }
 
-    .chk-row { display: flex; align-items: center; gap: 7px; padding: 6px 0; border-bottom: 1px solid #f2efe9; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .chk-row { display: flex; align-items: center; gap: 7px; padding: 6px 0; border-bottom: 1px solid #f2efe9; font-size: 11.5px; font-weight: 600; }
     .chk-row:last-child { border-bottom: none; padding-bottom: 0; }
     .dot-c {
       width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #cdc7bc; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center; font-size: 9px; color: transparent;
+      transition: all 0.2s;
     }
-    .chk-row.done .dot-c { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .chk-row.done .dot-c { background: #059669; border-color: #059669; color: #fff; transform: scale(1.15); }
     .chk-row.done span { text-decoration: line-through; color: var(--muted); }
+    @keyframes popDone { 0% { transform: scale(0.96); } 50% { transform: scale(1.03); } 100% { transform: scale(1); } }
+    .chk-row.just-done { animation: popDone 0.35s ease; }
+    .auto-hint { font-size: 9.5px; color: var(--gold); font-weight: 700; margin-left: auto; white-space: nowrap; }
 
-    /* 내 목소리 녹음기 */
     .voice-wave { display: flex; align-items: center; gap: 3px; height: 26px; margin: 6px 0 8px; justify-content: center; }
     .bar { width: 3px; background: var(--gold); border-radius: 99px; transition: height 0.2s; }
     .voice-ctrl { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; }
     .rec-btn { background: #161514; color: #dec084; border: none; border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
     .play-voice-btn { background: var(--gold-soft); color: #8c6a2b; border: none; border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
 
-    /* 비전보드 3칸 */
     .vision-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin-bottom: 10px; }
     .vision-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .v-card {
@@ -110,7 +108,6 @@
     .v3 { background: linear-gradient(145deg, #4b3d2b, #231c14); }
     .v-ico { font-size: 18px; }
 
-    /* 유튜브 바로 재생 */
     .media-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin-bottom: 10px; }
     .media-head { display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .play-btn { width: 36px; height: 36px; border-radius: 10px; background: var(--ink); color: #dec084; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
@@ -118,11 +115,12 @@
     .media-kicker { font-size: 10px; font-weight: 700; color: var(--gold); }
     .media-title { font-size: 12.5px; font-weight: 700; }
     .media-time { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .media-prog { height: 4px; background: #efece6; border-radius: 99px; margin-top: 8px; overflow: hidden; }
+    .media-fill { height: 100%; width: 0%; background: var(--gold); transition: width 0.3s; }
     .yt-chips { display: flex; gap: 6px; margin-top: 9px; }
     .yt-c { flex: 1; text-align: center; font-size: 11px; font-weight: 600; padding: 6px; border-radius: 8px; background: #f6f4ef; color: var(--muted); cursor: pointer; }
     .yt-c.on { background: var(--gold-soft); color: #8c6a2b; font-weight: 700; }
 
-    /* 피드 + 징조 노트 */
     .feed-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin-bottom: 10px; }
     .add-row { display: flex; gap: 6px; margin-bottom: 8px; }
     .add-input { flex: 1; background: #f6f4ef; border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px; font-size: 12px; color: var(--ink); }
@@ -133,7 +131,6 @@
     .feed-txt { font-weight: 600; color: var(--ink); }
     .heart { font-size: 11px; font-weight: 700; color: #b8924a; background: var(--gold-soft); padding: 4px 9px; border-radius: 999px; white-space: nowrap; cursor: pointer; border: none; }
 
-    /* 토스트 메시지 */
     .toast {
       position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
       background: rgba(22, 21, 20, 0.92); color: #faf8f5;
@@ -142,7 +139,6 @@
     }
     .toast.show { opacity: 1; }
 
-    /* 하단 고정 탭바 */
     .tabbar {
       position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
       width: 100%; max-width: 440px;
@@ -162,7 +158,7 @@
   <div class="topbar">
     <div class="brand">Mantra<span>.</span></div>
     <div class="top-right">
-      <div class="pill gold" id="streak-pill">🔥 6일 연속</div>
+      <div class="pill gold" id="streak-pill">🔥 1일차</div>
       <div class="pill dark" onclick="showToast('카카오·Google 로그인 연동 준비 중이에요!')">로그인</div>
     </div>
   </div>
@@ -170,24 +166,24 @@
   <div class="login-card">
     <div class="login-txt">
       내 기록·음성·비전보드 저장하기
-      <small>3초 간편 로그인으로 모든 기기 동기화</small>
+      <small>지금은 이 기기(브라우저)에 자동 저장돼요</small>
     </div>
     <div class="login-btns">
-      <button class="btn-kakao" onclick="showToast('카카오 로그인 연결 준비 중이에요!')">카카오</button>
-      <button class="btn-google" onclick="showToast('Google 로그인 연결 준비 중이에요!')">Google</button>
+      <button class="btn-kakao" onclick="showToast('카카오 로그인 연동 준비 중이에요!')">카카오</button>
+      <button class="btn-google" onclick="showToast('Google 로그인 연동 준비 중이에요!')">Google</button>
     </div>
   </div>
 
   <div class="guide-strip">
-    <div class="g-step"><div class="g-num">STEP 1</div><div class="g-txt">기분 선택 &amp;<br/>확언 읽기</div></div>
-    <div class="g-step"><div class="g-num">STEP 2</div><div class="g-txt">내 음성·영상<br/>3분 듣기</div></div>
-    <div class="g-step"><div class="g-num">STEP 3</div><div class="g-txt">체크 &amp; 알림<br/>연속 달성</div></div>
+    <div class="g-step"><div class="g-num">STEP 1</div><div class="g-txt">내 목소리<br/>녹음·듣기</div></div>
+    <div class="g-step"><div class="g-num">STEP 2</div><div class="g-txt">추천 영상<br/>끝까지 재생</div></div>
+    <div class="g-step"><div class="g-num">STEP 3</div><div class="g-txt">피드 한 줄<br/>자동 체크!</div></div>
   </div>
 
   <div class="hero" id="sec-home">
     <div class="hero-top">
       <span class="hero-badge">TODAY'S AFFIRMATION</span>
-      <span>11.29 · 알림 08:30</span>
+      <span id="today-label">오늘의 확언</span>
     </div>
     <div class="hero-quote" id="hero-quote">“돈과 좋은 기회는 내가 움직일 때마다 자연스럽게 내 쪽으로 모여든다.”</div>
     <div class="mood-row">
@@ -201,10 +197,10 @@
 
   <div class="bento" id="sec-voice">
     <div class="box">
-      <div class="box-head"><span>오늘 루틴</span><strong id="routine-cnt">1 / 3</strong></div>
-      <div class="chk-row done" onclick="toggleCheck(this)"><div class="dot-c">✓</div><span>아침 확언 읽기</span></div>
-      <div class="chk-row" onclick="toggleCheck(this)"><div class="dot-c">✓</div><span>점심 리마인드</span></div>
-      <div class="chk-row" onclick="toggleCheck(this)"><div class="dot-c">✓</div><span>수면 감사 1줄</span></div>
+      <div class="box-head"><span>오늘 루틴</span><strong id="routine-cnt">0 / 3</strong></div>
+      <div class="chk-row" id="task-voice"><div class="dot-c">✓</div><span>내 목소리 녹음</span><em class="auto-hint">자동</em></div>
+      <div class="chk-row" id="task-video"><div class="dot-c">✓</div><span>추천 영상 듣기</span><em class="auto-hint">자동</em></div>
+      <div class="chk-row" id="task-feed"><div class="dot-c">✓</div><span>한 줄 기록하기</span><em class="auto-hint">자동</em></div>
     </div>
 
     <div class="box">
@@ -220,8 +216,8 @@
         <div class="bar" style="height:22px"></div>
       </div>
       <div class="voice-ctrl">
-        <button class="rec-btn" onclick="toggleRec(this)">● 녹음</button>
-        <button class="play-voice-btn" onclick="showToast('녹음된 내 목소리를 반복 재생해요 🎧')">▶ 00:18</button>
+        <button class="rec-btn" id="rec-btn" onclick="toggleRec()">● 녹음</button>
+        <button class="play-voice-btn" id="play-voice-btn" onclick="playMyVoice()">▶ 듣기</button>
       </div>
     </div>
   </div>
@@ -236,23 +232,24 @@
   </div>
 
   <div class="media-box" id="sec-media">
-    <div class="media-head" onclick="showToast('유튜브 플레이어 재생 중 ▶')">
-      <div class="play-btn">▶</div>
+    <div class="media-head" onclick="toggleMediaPlay()">
+      <div class="play-btn" id="media-play-btn">▶</div>
       <div class="media-info">
-        <div class="media-kicker">SITE PLAYER · 추천 유튜브</div>
+        <div class="media-kicker">SITE PLAYER · 누르면 재생 &amp; 자동 체크</div>
         <div class="media-title" id="yt-title">아침 10분 부자 마인드셋 확언</div>
       </div>
-      <div class="media-time" id="yt-time">10:00</div>
+      <div class="media-time" id="yt-time">대기</div>
     </div>
+    <div class="media-prog"><div class="media-fill" id="media-fill"></div></div>
     <div class="yt-chips">
-      <div class="yt-c on" onclick="setVideo('아침 10분 부자 마인드셋 확언', '10:00', this)">☀️ 아침 10분</div>
-      <div class="yt-c" onclick="setVideo('잠재의식 짝사랑·연애 수면 확언', '32:15', this)">💘 연애 32분</div>
-      <div class="yt-c" onclick="setVideo('불안 비우고 행운 부르는 5분 정리', '05:40', this)">🍀 행운 5분</div>
+      <div class="yt-c on" onclick="setVideo('아침 10분 부자 마인드셋 확언', this)">☀️ 아침 10분</div>
+      <div class="yt-c" onclick="setVideo('잠재의식 짝사랑·연애 수면 확언', this)">💘 연애 32분</div>
+      <div class="yt-c" onclick="setVideo('불안 비우고 행운 부르는 5분 정리', this)">🍀 행운 5분</div>
     </div>
   </div>
 
   <div class="feed-box" id="sec-feed">
-    <div class="box-head"><span>💬 실시간 확언 피드 &amp; 내 한 줄</span><strong>함께 응원하기</strong></div>
+    <div class="box-head"><span>💬 실시간 확언 피드 &amp; 내 한 줄</span><strong>올리면 자동 체크</strong></div>
     <div class="add-row">
       <input class="add-input" id="feed-input" type="text" placeholder="오늘의 확언이나 작은 행운 남기기..." />
       <button class="add-btn" onclick="addPost()">올리기</button>
@@ -280,6 +277,46 @@
   </div>
 
   <script>
+    var todayKey = 'mantra_' + new Date().toISOString().slice(0, 10);
+    var state = { voice: false, video: false, feed: false, posts: [], streak: 1 };
+
+    function loadState() {
+      try {
+        var saved = JSON.parse(localStorage.getItem(todayKey) || 'null');
+        if (saved) state = saved;
+      } catch (e) {}
+      renderRoutine();
+      renderUserPosts();
+    }
+    function saveState() {
+      try { localStorage.setItem(todayKey, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function completeTask(key, label) {
+      if (!state[key]) {
+        state[key] = true;
+        saveState();
+        renderRoutine();
+        if (navigator.vibrate) { try { navigator.vibrate([20, 40, 20]); } catch (e) {} }
+        var map = { voice: 'task-voice', video: 'task-video', feed: 'task-feed' };
+        var row = document.getElementById(map[key]);
+        if (row) { row.classList.add('just-done'); }
+        showToast('✅ "' + label + '" 자동 체크 완료!');
+      }
+    }
+
+    function renderRoutine() {
+      var map = { voice: 'task-voice', video: 'task-video', feed: 'task-feed' };
+      var count = 0;
+      Object.keys(map).forEach(function(k) {
+        var el = document.getElementById(map[k]);
+        if (state[k]) { el.classList.add('done'); count++; }
+        else { el.classList.remove('done'); }
+      });
+      document.getElementById('routine-cnt').textContent = count + ' / 3';
+      document.getElementById('streak-pill').textContent = count === 3 ? '🔥 오늘 올클리어!' : '🔥 1일차 (' + count + '/3)';
+    }
+
     var quotes = {
       money: "“돈과 좋은 기회는 내가 움직일 때마다 자연스럽게 내 쪽으로 모여든다.”",
       love: "“내가 진심으로 원하는 인연은 가장 자연스럽고 기분 좋은 타이밍에 다가온다.”",
@@ -287,28 +324,148 @@
       anxious: "“조급해하지 않아도 괜찮다. 모든 흐름은 이미 내게 유리하게 맞춰지고 있다.”",
       sleep: "“오늘도 충분했다. 잠든 사이에도 내가 바라는 일들이 조용히 준비되고 있다.”"
     };
+    var videosByMood = {
+      money: [
+        { chip: "☀️ 부자 마인드", title: "아침 10분 부자 마인드셋 확언" },
+        { chip: "💸 재물 끌어당김", title: "생각지도 못한 돈이 들어오는 확언 15분" },
+        { chip: "🔥 실행력 루틴", title: "미루지 않고 바로 돈 버는 실행력 5분" }
+      ],
+      love: [
+        { chip: "💘 짝사랑 연락", title: "그 사람한테 먼저 연락 오게 하는 연애 확언" },
+        { chip: "💖 매력 상승", title: "가만히 있어도 호감 얻는 자존감·매력 확언" },
+        { chip: "🌙 연애 수면", title: "잠들기 전 듣는 달달한 짝사랑 수면 확언" }
+      ],
+      luck: [
+        { chip: "🍀 운빨 폭발", title: "오늘 하루 엄청난 행운이 따르는 10분 확언" },
+        { chip: "✨ 좋은 징조", title: "안 풀리던 일이 술술 풀리는 주파수 명상" },
+        { chip: "🎉 뜻밖의 기회", title: "기분 좋은 소식을 부르는 5분 행운 루틴" }
+      ],
+      anxious: [
+        { chip: "😰 불안 비우기", title: "머릿속 잡생각 싹 비우는 5분 호흡·확언" },
+        { chip: "🌿 마음 진정", title: "조급할 때 바로 차분해지는 안정 확언" },
+        { chip: "🛡️ 멘탈 보호", title: "남 시선 신경 끄고 내 중심 잡기 10분" }
+      ],
+      sleep: [
+        { chip: "🌙 꿀잠 수면", title: "틀어놓고 바로 잠드는 30분 수면 확언" },
+        { chip: "✨ 잠재의식", title: "자는 동안 소원 각인시키는 밤 확언 ASMR" },
+        { chip: "☁️ 하루 마무리", title: "오늘 걱정 내려놓고 편히 자는 10분" }
+      ]
+    };
     function setMood(key, el) {
       document.querySelectorAll('.mood-chip').forEach(function(c) { c.classList.remove('active'); });
       el.classList.add('active');
       document.getElementById('hero-quote').textContent = quotes[key];
+      var vids = videosByMood[key] || videosByMood.money;
+      var chips = document.querySelectorAll('.yt-chips .yt-c');
+      vids.forEach(function(v, i) {
+        if (chips[i]) {
+          chips[i].textContent = v.chip;
+          chips[i].setAttribute('onclick', "setVideo('" + v.title.replace(/'/g, "\\'") + "', this)");
+          if (i === 0) chips[i].classList.add('on');
+          else chips[i].classList.remove('on');
+        }
+      });
+      setVideo(vids[0].title, chips[0]);
     }
-    function toggleCheck(el) {
-      el.classList.toggle('done');
-      var done = document.querySelectorAll('.chk-row.done').length;
-      document.getElementById('routine-cnt').textContent = done + ' / 3';
+
+    /* 내 목소리 녹음 (실제 마이크 지원 + 미지원 시 시뮬레이션 fallback) */
+    var recording = false, mediaRec = null, chunks = [], audioUrl = null, waveTimer = null;
+    function animateWave(on) {
+      clearInterval(waveTimer);
+      var bars = document.querySelectorAll('#wave .bar');
+      if (!on) return;
+      waveTimer = setInterval(function() {
+        bars.forEach(function(b) { b.style.height = (6 + Math.floor(Math.random() * 20)) + 'px'; });
+      }, 180);
     }
-    var recording = false;
-    function toggleRec(btn) {
-      recording = !recording;
-      btn.textContent = recording ? '■ 중지' : '● 녹음';
-      document.getElementById('voice-status').textContent = recording ? '녹음 중...' : '저장됨';
-      showToast(recording ? '내 목소리 녹음을 시작했어요 🎙️' : '목소리가 저장됐어요!');
+    function toggleRec() {
+      var btn = document.getElementById('rec-btn');
+      var st = document.getElementById('voice-status');
+      if (!recording) {
+        recording = true;
+        btn.textContent = '■ 중지';
+        st.textContent = '녹음 중...';
+        animateWave(true);
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
+            chunks = [];
+            mediaRec = new MediaRecorder(stream);
+            mediaRec.ondataavailable = function(e) { if (e.data.size > 0) chunks.push(e.data); };
+            mediaRec.onstop = function() {
+              audioUrl = URL.createObjectURL(new Blob(chunks));
+              stream.getTracks().forEach(function(t) { t.stop(); });
+            };
+            mediaRec.start();
+          }).catch(function() {
+            showToast('마이크 권한 없이 데모 녹음으로 진행해요 🎙️');
+          });
+        }
+      } else {
+        recording = false;
+        btn.textContent = '● 녹음';
+        st.textContent = '저장 완료';
+        animateWave(false);
+        if (mediaRec && mediaRec.state !== 'inactive') mediaRec.stop();
+        completeTask('voice', '내 목소리 녹음');
+      }
     }
-    function setVideo(title, time, el) {
+    function playMyVoice() {
+      if (audioUrl) {
+        new Audio(audioUrl).play();
+        showToast('녹음한 내 목소리를 재생해요 🎧');
+      } else {
+        showToast('먼저 ● 녹음을 눌러 목소리를 저장해 보세요!');
+      }
+    }
+
+    /* 추천 영상 재생 -> 완료 시 자동 체크 */
+    var mediaPlaying = false, mediaTimer = null, mediaPct = 0;
+    function toggleMediaPlay() {
+      var btn = document.getElementById('media-play-btn');
+      var tm = document.getElementById('yt-time');
+      var fill = document.getElementById('media-fill');
+      if (!mediaPlaying) {
+        mediaPlaying = true;
+        btn.textContent = '⏸';
+        showToast('재생 시작! 다 들으면 루틴이 자동 체크돼요 ▶');
+        mediaTimer = setInterval(function() {
+          mediaPct += 20;
+          fill.style.width = Math.min(mediaPct, 100) + '%';
+          tm.textContent = Math.min(mediaPct, 100) + '%';
+          if (mediaPct >= 100) {
+            clearInterval(mediaTimer);
+            mediaPlaying = false;
+            btn.textContent = '✓';
+            tm.textContent = '완료';
+            completeTask('video', '추천 영상 듣기');
+          }
+        }, 600);
+      } else {
+        mediaPlaying = false;
+        clearInterval(mediaTimer);
+        btn.textContent = '▶';
+      }
+    }
+    function setVideo(title, el) {
       document.querySelectorAll('.yt-c').forEach(function(c) { c.classList.remove('on'); });
       el.classList.add('on');
       document.getElementById('yt-title').textContent = title;
-      document.getElementById('yt-time').textContent = time;
+      mediaPct = 0;
+      document.getElementById('media-fill').style.width = '0%';
+      document.getElementById('yt-time').textContent = '대기';
+      document.getElementById('media-play-btn').textContent = '▶';
+    }
+
+    /* 피드 글 올리기 -> 자동 체크 + localStorage 저장 */
+    function renderUserPosts() {
+      var list = document.getElementById('feed-list');
+      state.posts.slice().reverse().forEach(function(txt) {
+        var row = document.createElement('div');
+        row.className = 'feed-row';
+        row.innerHTML = '<div><span class="feed-user">@나 (오늘 기록)</span><span class="feed-txt"></span></div><button class="heart" onclick="likePost(this)">♥ 1</button>';
+        row.querySelector('.feed-txt').textContent = txt;
+        list.prepend(row);
+      });
     }
     function likePost(btn) {
       var n = parseInt(btn.textContent.replace(/[^0-9]/g, ''), 10) || 0;
@@ -318,14 +475,17 @@
       var inp = document.getElementById('feed-input');
       var val = inp.value.trim();
       if (!val) return;
+      state.posts.push(val);
+      saveState();
       var row = document.createElement('div');
       row.className = 'feed-row';
-      row.innerHTML = '<div><span class="feed-user">@나</span><span class="feed-txt"></span></div><button class="heart" onclick="likePost(this)">♥ 1</button>';
+      row.innerHTML = '<div><span class="feed-user">@나 (오늘 기록)</span><span class="feed-txt"></span></div><button class="heart" onclick="likePost(this)">♥ 1</button>';
       row.querySelector('.feed-txt').textContent = val;
       document.getElementById('feed-list').prepend(row);
       inp.value = '';
-      showToast('피드에 올렸어요 ✨');
+      completeTask('feed', '한 줄 기록하기');
     }
+
     function navTo(id, el) {
       document.querySelectorAll('.tb-item').forEach(function(t) { t.classList.remove('on'); });
       el.classList.add('on');
@@ -337,8 +497,10 @@
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(function() { t.classList.remove('show'); }, 2200);
+      toastTimer = setTimeout(function() { t.classList.remove('show'); }, 2400);
     }
+
+    loadState();
   </script>
 </body>
 </html>
