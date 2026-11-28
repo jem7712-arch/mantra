@@ -292,15 +292,7 @@
       </div>
     </div>
 
-    <div class="pro-banner">
-      <div>
-        <h4 id="pro-banner-title">✨ Mantra Pro · 월 4,900원</h4>
-        <p id="pro-banner-sub">8시간 수면 주파수 · 30일 맞춤 플랜</p>
-      </div>
-      <button class="pro-cta" id="pro-banner-btn" onclick="openProModal()">신청하기</button>
-    </div>
-
-    <div id="pwa-tip" style="display:none; text-align:center; font-size:11px; color:var(--muted); padding:10px 4px 0;">
+    <div id="pwa-tip" style="display:none; text-align:center; font-size:11px; color:var(--muted); padding:14px 4px 0;">
       📱 Safari <strong>공유(↑) → 홈 화면에 추가</strong>하면 앱처럼 바로 켜져요
     </div>
   </section>
@@ -317,7 +309,7 @@
     </div>
 
     <div class="card-box" id="sec-plan">
-      <div class="box-head"><span>🔮 내 고민 맞춤 30일 플랜 <span class="pro-tag">PRO</span></span><strong>매일 1일씩 오픈</strong></div>
+      <div class="box-head"><span>🔮 내 고민 맞춤 30일 플랜</span><strong>매일 1일씩 오픈</strong></div>
       <div class="inp-row">
         <input class="inp" id="plan-name" placeholder="이름/닉네임" style="max-width:105px;" />
         <select class="inp" id="plan-goal">
@@ -348,7 +340,7 @@
     </div>
 
     <div class="card-box" id="sec-sleep">
-      <div class="box-head"><span>🎧 광고 없는 수면 주파수 <span class="pro-tag">PRO</span></span><strong id="sleep-status">대기 중</strong></div>
+      <div class="box-head"><span>🎧 광고 없는 수면 주파수</span><strong id="sleep-status">대기 중</strong></div>
       <div class="freq-row">
         <button class="freq-btn on" onclick="pickFreq(432, this)">432Hz</button>
         <button class="freq-btn" onclick="pickFreq(528, this)">528Hz</button>
@@ -356,9 +348,9 @@
         <button class="freq-btn" onclick="pickFreq(4096, this)">4096Hz</button>
       </div>
       <div class="timer-row">
-        <button class="t-pill on" onclick="pickTimer(3, this)">3분 무료</button>
-        <button class="t-pill" id="t-pill-60" onclick="pickTimer(60, this)">1시간 🔒</button>
-        <button class="t-pill" id="t-pill-480" onclick="pickTimer(480, this)">8시간 🔒</button>
+        <button class="t-pill on" onclick="pickTimer(3, this)">3분</button>
+        <button class="t-pill" id="t-pill-60" onclick="pickTimer(60, this)">1시간</button>
+        <button class="t-pill" id="t-pill-480" onclick="pickTimer(480, this)">8시간</button>
         <button class="rec-btn" id="sleep-play-btn" style="margin-left:auto" onclick="toggleSleepAudio()">▶ 재생</button>
       </div>
     </div>
@@ -419,26 +411,6 @@
       <div class="m-btns">
         <button class="m-btn sec" onclick="closeAuthModal()">닫기</button>
         <button class="m-btn pri" onclick="doNickJoin()">시작하기</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-bg" id="pro-modal" onclick="if(event.target===this) closeProModal()">
-    <div class="modal">
-      <h3>✨ Mantra Pro 신청 (월 4,900원)</h3>
-      <p>아래 계좌로 이체 후 입금자명을 남겨주시면 확인 후 승인 코드를 드려요.</p>
-      <div class="acct-box">
-        <div class="acct-info">토스뱅크 1908-4359-3456<small>4,900원 · 예금주 김윤섭</small></div>
-        <button class="copy-btn" onclick="copyAcct()">복사</button>
-      </div>
-      <input class="m-inp" id="pro-depositor" type="text" placeholder="입금자명 또는 닉네임" />
-      <div class="m-btns" style="margin-bottom:10px;">
-        <button class="m-btn sec" onclick="closeProModal()">닫기</button>
-        <button class="m-btn pri" onclick="submitPro()">이체 완료</button>
-      </div>
-      <div style="border-top:1px solid var(--line); padding-top:10px; display:flex; gap:6px;">
-        <input class="m-inp" id="pro-code" type="text" placeholder="승인 코드 입력" style="margin-bottom:0;" />
-        <button class="copy-btn" onclick="unlockProWithCode()">해제</button>
       </div>
     </div>
   </div>
@@ -828,43 +800,7 @@
     }
     renderUserPosts();
 
-    /* Pro & 수면 주파수 & 30일 플랜 */
-    var isPro = false;
-    try { isPro = localStorage.getItem('mantra_pro_active') === '1'; } catch (e) {}
-    function refreshProUI() {
-      if (isPro) {
-        document.getElementById('pro-banner-title').textContent = '👑 Mantra Pro 이용 중';
-        document.getElementById('pro-banner-sub').textContent = '8시간 수면 주파수 · 30일 맞춤 플랜 모두 열렸어요';
-        var b = document.getElementById('pro-banner-btn'); b.textContent = '활성화됨'; b.disabled = true;
-        document.getElementById('t-pill-60').textContent = '1시간';
-        document.getElementById('t-pill-480').textContent = '8시간';
-      }
-    }
-    refreshProUI();
-
-    function openProModal() { document.getElementById('pro-modal').classList.add('open'); }
-    function closeProModal() { document.getElementById('pro-modal').classList.remove('open'); }
-    function copyAcct() {
-      if (navigator.clipboard) navigator.clipboard.writeText('190843593456');
-      showToast('📋 토스뱅크 계좌번호가 복사됐어요!');
-    }
-    function submitPro() {
-      var name = document.getElementById('pro-depositor').value.trim();
-      if (!name) return showToast('입금자명이나 닉네임을 입력해 주세요!');
-      try { localStorage.setItem('mantra_pro_req', JSON.stringify({ name: name, at: new Date().toISOString() })); } catch (e) {}
-      closeProModal();
-      showToast('✅ 확인 요청 완료! 입금 확인 후 코드를 보내드려요');
-    }
-    function unlockProWithCode() {
-      var code = (document.getElementById('pro-code').value || '').trim().toUpperCase();
-      if (code === 'MANTRA4900' || code === 'PRO2026') {
-        isPro = true;
-        try { localStorage.setItem('mantra_pro_active', '1'); } catch (e) {}
-        refreshProUI(); closeProModal();
-        showToast('👑 Mantra Pro가 활성화됐어요!');
-      } else showToast('승인 코드가 맞지 않아요');
-    }
-
+    /* 수면 주파수 & 30일 플랜 (전원 무료 오픈) */
     var sleepCtx = null, sleepOsc = null, sleepGain = null, sleepTimerId = null;
     var sleepFreq = 432, sleepMins = 3, sleepPlaying = false;
     function pickFreq(hz, el) {
@@ -874,7 +810,6 @@
       if (sleepPlaying && sleepOsc) sleepOsc.frequency.setValueAtTime(hz, sleepCtx.currentTime);
     }
     function pickTimer(mins, el) {
-      if (mins > 3 && !isPro) { showToast('🔒 1~8시간 수면 타이머는 Pro 전용이에요!'); return openProModal(); }
       sleepMins = mins;
       document.querySelectorAll('.t-pill').forEach(function(b) { b.classList.remove('on'); });
       el.classList.add('on');
@@ -918,12 +853,11 @@
         if (!startStr) { startStr = todayStr; localStorage.setItem(startKey, startStr); }
       } catch (e) { startStr = todayStr; }
       var diffDays = Math.max(1, Math.floor((new Date(todayStr) - new Date(startStr)) / 86400000) + 1);
-      var unlocked = isPro ? Math.min(30, diffDays) : Math.min(3, diffDays);
+      var unlocked = Math.min(30, diffDays);
       var html = '<strong>✨ ' + titleNm + ' 맞춤 30일 플랜 (' + unlocked + '/30일차 열림)</strong>';
       for (var i = 0; i < unlocked; i++) html += '<div class="plan-day"><b>Day ' + (i + 1) + '</b>' + list[i] + '</div>';
       if (unlocked < 30) {
-        if (!isPro && diffDays >= 3) html += '<div class="plan-lock" onclick="openProModal()">🔒 Day 4~30은 Pro에서 매일 1일씩 열려요 (월 4,900원)</div>';
-        else html += '<div class="plan-lock" style="cursor:default;">⏳ Day ' + (unlocked + 1) + '은 내일 자정에 열려요!</div>';
+        html += '<div class="plan-lock" style="cursor:default;">⏳ Day ' + (unlocked + 1) + '은 내일 자정에 열려요!</div>';
       }
       box.innerHTML = html; box.classList.add('show');
     }
