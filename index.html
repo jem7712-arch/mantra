@@ -155,6 +155,25 @@
     .m-btn.pri { background: var(--ink); color: #dec084; }
     .m-btn.sec { background: #efece6; color: var(--ink); }
 
+    /* Pro 배너 & 계좌박스 */
+    .pro-banner {
+      background: linear-gradient(145deg, #1b1a18 0%, #111110 100%);
+      color: #faf8f5; border-radius: 16px; padding: 13px 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .pro-banner h4 { font-size: 13px; font-weight: 800; color: #dec084; margin-bottom: 2px; }
+    .pro-banner p { font-size: 11px; color: #c7c2b8; }
+    .pro-cta { background: #dec084; color: #161514; border: none; border-radius: 9px; padding: 8px 12px; font-size: 11.5px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+    .acct-box {
+      background: #f6f4ef; border: 1px solid var(--line); border-radius: 12px;
+      padding: 11px 12px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .acct-info { font-size: 12.5px; font-weight: 800; color: var(--ink); }
+    .acct-info small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .copy-btn { background: var(--ink); color: #dec084; border: none; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+
     .toast {
       position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
       background: rgba(22, 21, 20, 0.92); color: #faf8f5;
@@ -293,6 +312,14 @@
     </div>
   </div>
 
+  <div class="pro-banner">
+    <div>
+      <h4>✨ Mantra Pro · 월 1,900원</h4>
+      <p>내 음성 무제한 · 비전보드 · 맞춤 알림</p>
+    </div>
+    <button class="pro-cta" onclick="openProModal()">신청하기</button>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <div class="modal-bg" id="auth-modal" onclick="if(event.target===this) closeAuthModal()">
@@ -304,6 +331,22 @@
       <div class="m-btns">
         <button class="m-btn sec" onclick="doSignUp()">회원가입</button>
         <button class="m-btn pri" onclick="doSignIn()">로그인</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="pro-modal" onclick="if(event.target===this) closeProModal()">
+    <div class="modal">
+      <h3>✨ Mantra Pro 신청 (월 1,900원)</h3>
+      <p>아래 계좌로 이체 후 입금자명을 남겨주시면 확인 후 바로 열어드려요.</p>
+      <div class="acct-box">
+        <div class="acct-info">토스뱅크 1908-4359-3456<small>1,900원 · 예금주 김윤섭</small></div>
+        <button class="copy-btn" onclick="copyAcct()">복사</button>
+      </div>
+      <input class="m-inp" id="pro-depositor" type="text" placeholder="입금자명 또는 가입 이메일" />
+      <div class="m-btns">
+        <button class="m-btn sec" onclick="closeProModal()">닫기</button>
+        <button class="m-btn pri" onclick="submitPro()">이체 완료</button>
       </div>
     </div>
   </div>
@@ -554,6 +597,19 @@
 
     function openAuthModal() { document.getElementById('auth-modal').classList.add('open'); }
     function closeAuthModal() { document.getElementById('auth-modal').classList.remove('open'); }
+    function openProModal() { document.getElementById('pro-modal').classList.add('open'); }
+    function closeProModal() { document.getElementById('pro-modal').classList.remove('open'); }
+    function copyAcct() {
+      if (navigator.clipboard) navigator.clipboard.writeText('190843593456');
+      showToast('📋 토스뱅크 계좌번호가 복사됐어요!');
+    }
+    function submitPro() {
+      var name = document.getElementById('pro-depositor').value.trim();
+      if (!name) return showToast('입금자명이나 이메일을 입력해 주세요!');
+      try { localStorage.setItem('mantra_pro_req', JSON.stringify({ name: name, at: new Date().toISOString() })); } catch (e) {}
+      closeProModal();
+      showToast('✅ 확인 요청 완료! 입금 확인 후 Pro로 전환해 드려요');
+    }
 
     function updateAuthUI(user) {
       var topBtn = document.getElementById('auth-top-btn');
